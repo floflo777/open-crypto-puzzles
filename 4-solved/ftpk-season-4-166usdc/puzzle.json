@@ -34,7 +34,12 @@
       "explorer": "https://etherscan.io/address/0xa468335485cE853F21A44451755bd88364e9d618",
       "expected": "166.000000 USDC",
       "verified_on": "2026-08-21",
-      "verified_state": "swept"
+      "verified_state": "swept",
+      "token": {
+        "standard": "erc20",
+        "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+        "decimals": 6
+      }
     }
   ],
   "puzzle_type": [

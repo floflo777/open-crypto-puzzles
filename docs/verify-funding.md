@@ -98,6 +98,11 @@ python3 tools/check_escrows.py --slug <slug>    # one puzzle
 python3 tools/check_escrows.py --update         # also writes verified_on into the folder manifest
 ```
 
+When the prize is a token (USDT, USDC, an NFT) the native balance says nothing. Add a `token`
+object to the address entry in `puzzle.json` and the script reads `balanceOf` on the token
+contract instead: `{"standard": "erc20", "contract": "0x...", "decimals": 6}` or
+`{"standard": "erc1155", "contract": "0x...", "id": "<token id, decimal>"}`.
+
 The script prints one row per address: slug, label, address, expected amount, observed
 state, and a verdict. It never reports a network error as a sweep; a failed request is
 printed as `ERROR`, not as `swept` or `unfunded`, because those two look identical to a

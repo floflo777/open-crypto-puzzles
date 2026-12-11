@@ -249,6 +249,36 @@
               "zero-balance-contract",
               "unknown"
             ]
+          },
+          "token": {
+            "type": "object",
+            "description": "optional, EVM chains only: the prize is a token and not the native coin, so check_escrows.py reads balanceOf on this contract",
+            "additionalProperties": false,
+            "required": [
+              "standard",
+              "contract"
+            ],
+            "properties": {
+              "standard": {
+                "type": "string",
+                "enum": [
+                  "erc20",
+                  "erc1155"
+                ]
+              },
+              "contract": {
+                "type": "string",
+                "pattern": "^0x[0-9a-fA-F]{40}$"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              },
+              "decimals": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
           }
         },
         "allOf": [

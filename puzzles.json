@@ -2457,7 +2457,12 @@
           "explorer": "https://etherscan.io/address/0x18f87ec9c527aba1db44f715456bf28b0dae478d",
           "expected": "1 NFT (Magic Internet moneyGAN, 445/512)",
           "verified_on": "2026-08-16",
-          "verified_state": "funded-unspent"
+          "verified_state": "funded-unspent",
+          "token": {
+            "standard": "erc1155",
+            "contract": "0x495f947276749Ce646f68AC8c248420045cb7b5e",
+            "id": "38543999587180483086453667688708911953853707150137941511194370325563503017985"
+          }
         }
       ],
       "puzzle_type": [
@@ -4020,7 +4025,12 @@
           "explorer": "https://etherscan.io/address/0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc",
           "expected": "0 USDT (310.372091 USDT until 2026-09-10)",
           "verified_on": "2026-12-11",
-          "verified_state": "swept"
+          "verified_state": "swept",
+          "token": {
+            "standard": "erc20",
+            "contract": "0xdAC17F958D2ee523a2206206994597C13D831ec7",
+            "decimals": 6
+          }
         }
       ],
       "puzzle_type": [
@@ -4189,7 +4199,12 @@
           "explorer": "https://etherscan.io/address/0xa468335485cE853F21A44451755bd88364e9d618",
           "expected": "166.000000 USDC",
           "verified_on": "2026-08-21",
-          "verified_state": "swept"
+          "verified_state": "swept",
+          "token": {
+            "standard": "erc20",
+            "contract": "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+            "decimals": 6
+          }
         }
       ],
       "puzzle_type": [

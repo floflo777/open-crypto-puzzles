@@ -165,6 +165,38 @@ def check_zero_balance_evm_contract(address, endpoints):
     return "ERROR", f"network error: {last_exc}"
 
 
+def check_evm_token(address, token, endpoints):
+    """Token-held prize (ERC-20 or ERC-1155): the native balance says nothing, so read
+    balanceOf on the token contract. Driven by an optional "token" object on the address
+    entry: {"standard": "erc20" | "erc1155", "contract": "0x...", "id": "<decimal>",
+    "decimals": N}; "id" is for erc1155 only, "decimals" for erc20 only."""
+    standard = str(token.get("standard", "")).lower()
+    contract = token.get("contract", "")
+    holder = address.lower().removeprefix("0x").rjust(64, "0")
+    if standard == "erc20":
+        data = "0x70a08231" + holder
+    elif standard == "erc1155":
+        data = "0x00fdd58e" + holder + format(int(token["id"]), "x").rjust(64, "0")
+    else:
+        return "ERROR", f"unknown token standard: {standard}"
+    last_exc = None
+    for url in endpoints:
+        try:
+            raw = _eth_rpc(url, "eth_call", [{"to": contract, "data": data}, "latest"])
+            tx_count = int(_eth_rpc(url, "eth_getTransactionCount", [address, "latest"]), 16)
+            units = int(raw, 16) if raw not in ("0x", "") else 0
+            detail = f"token_units={units} ({standard} {contract}) nonce={tx_count} (via {url})"
+            if units > 0:
+                return "funded-unspent", detail
+            if tx_count > 0:
+                return "swept", detail
+            return "unfunded", detail
+        except Exception as exc:
+            last_exc = exc
+            continue
+    return "ERROR", f"network error: {last_exc}"
+
+
 def check_ethereum(address):
     return check_evm(address, ETH_RPC_ENDPOINTS)
 
@@ -192,6 +224,9 @@ def check_address(entry):
     if is_zero_balance_contract_entry(entry):
         endpoints = ETH_RPC_ENDPOINTS if chain == "ethereum" else [BASE_RPC_ENDPOINT]
         return check_zero_balance_evm_contract(address, endpoints)
+    if entry.get("token") and chain in ("ethereum", "base"):
+        endpoints = ETH_RPC_ENDPOINTS if chain == "ethereum" else [BASE_RPC_ENDPOINT]
+        return check_evm_token(address, entry["token"], endpoints)
     if chain == "bitcoin":
         return check_bitcoin(address)
     if chain == "ethereum":
