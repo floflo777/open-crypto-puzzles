@@ -10,9 +10,9 @@
   },
   "counts": {
     "big": 7,
-    "mid": 15,
+    "mid": 13,
     "small": 2,
-    "solved": 14,
+    "solved": 16,
     "dead-end": 11
   },
   "puzzles": [
@@ -1899,152 +1899,6 @@
     },
     {
       "schema_version": 1,
-      "slug": "ftpk-season-2-300usdt",
-      "title": "FTPK Season 2: Never-Ending",
-      "tier": "mid",
-      "status": "open",
-      "dead_end_reason": null,
-      "series": "ftpk",
-      "author": {
-        "name": "FTPKgame",
-        "handles": [
-          "x:@FTPKgame"
-        ],
-        "url": "https://x.com/FTPKgame"
-      },
-      "published": {
-        "date": "2025-05-19",
-        "url": "https://x.com/FTPKgame/status/1924450289311961483"
-      },
-      "chain": "ethereum",
-      "prize": {
-        "amount": 305.930218,
-        "asset": "USDT",
-        "usd_estimate": 306,
-        "usd_snapshot": "2026-08-16",
-        "note": "ERC-20 USDT; the escrow's native ETH balance is 0, the prize is entirely the token balance"
-      },
-      "addresses": [
-        {
-          "address": "0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc",
-          "chain": "ethereum",
-          "role": "escrow",
-          "label": "main",
-          "explorer": "https://etherscan.io/address/0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc",
-          "expected": "305.930218 USDT",
-          "verified_on": "2026-08-27",
-          "verified_state": "funded-unspent"
-        }
-      ],
-      "puzzle_type": [
-        "bip39-seed",
-        "word-selection"
-      ],
-      "target_format": "12 English BIP39 words, BIP44 Ethereum m/44'/60'/0'/0/0, no passphrase, order recoverable offline once the word set is known",
-      "derivation": {
-        "summary": "solve each of 12 mini-games (ciphers, grids, an audio track) to get one BIP39 word each, then derive the standard BIP44 first Ethereum address and compare it to the escrow",
-        "oracle": "tools/oracle.py",
-        "oracle_certified": true,
-        "certified_against": "the author's own published worked example, mnemonic 'claim cycle staff clump domain judge boy session razor tiny shoulder coconut' deriving to 0x50D7e097e61121140c19871F06eA6FeB6d14105b"
-      },
-      "difficulty_left": "insight",
-      "difficulty_note": "the derivation is fully certified and the page-naming scheme is broken; live pages for games 1-11 plus extras were fetched on 2026-08-27; the Game 12 page is live at the no-spaces hash and links the audio; Game 5 stage 1 is settled (visual diagonal 5509589357423) and stage 2 is a 12x12 block; working readings for games 9, 11, and 7 (can, airport, nice) are not a MATCH; extra 50-letter paths are not the concatenation oracle; 0 of the 12 words are confirmed via the oracle yet",
-      "leads": [
-        {
-          "rank": 1,
-          "title": "apply the remaining live-page mechanics (Photopea on the Game 1 PSD, Game 2 two yellow thumbnails, Game 3 SW 1881 grids, Game 5 stage-2 12x12 block, Game 8 A9759, Game 10 four-city cluster); games 9/11/7 have working readings can/airport/nice",
-          "cost": "hours",
-          "status": "open"
-        },
-        {
-          "rank": 2,
-          "title": "Game 12 audio as notes-to-digits; the page is live at the no-spaces hash and links FTPK.wav (43.6 s, no metadata, no spectrogram image)",
-          "cost": "hours",
-          "status": "open"
-        },
-        {
-          "rank": 3,
-          "title": "author 8-of-12 offer on new.html is not a substitute for the 12-word on-chain oracle; use it only after eight oracle-grade words",
-          "cost": "hours",
-          "status": "open"
-        }
-      ],
-      "solutions": [],
-      "artifacts": [],
-      "sources": [
-        {
-          "title": "\"Here we go for a new game, 300 USDT to win\"",
-          "url": "https://x.com/FTPKgame/status/1924450289311961483",
-          "date": "2025-05-19",
-          "archived": null
-        },
-        {
-          "title": "FTPK hub page",
-          "url": "https://findtheprivatekeys.vercel.app/",
-          "date": "2026-08-27",
-          "archived": null
-        },
-        {
-          "title": "Season 2 puzzle site",
-          "url": "https://findtheprivatekeys2.vercel.app/",
-          "date": "2026-08-27",
-          "archived": null
-        },
-        {
-          "title": "Season 4 hidden page cross-referencing Season 2 clues, including the Game 7 admission",
-          "url": "https://findtheprivatekeys4.vercel.app/servicecricketgloomattendsupremejumpannualeagerpulpprojectdiseaseround.html",
-          "date": "2026-08-27",
-          "archived": null
-        },
-        {
-          "title": "Author, Attack Challenge Mode post",
-          "url": "https://x.com/FTPKgame/status/1930610344247906356",
-          "date": "2025-06-05",
-          "archived": null
-        },
-        {
-          "title": "Author, last Season 2 clue (black knight)",
-          "url": "https://x.com/FTPKgame/status/1934183762079666297",
-          "date": "2025-06-15",
-          "archived": null
-        },
-        {
-          "title": "Author, naming N4Khjir and thedragon8383",
-          "url": "https://x.com/FTPKgame/status/1931006963740979489",
-          "date": "2025-06-06",
-          "archived": null
-        },
-        {
-          "title": "N4Khjir, Game 7 title Zero-based indexing",
-          "url": "https://x.com/N4Khjir/status/1927621189503005053",
-          "date": "2025-05-28",
-          "archived": null
-        },
-        {
-          "title": "N4Khjir, Game 11 Braille / +33 / French poem",
-          "url": "https://x.com/N4Khjir/status/1927623047076282678",
-          "date": "2025-05-28",
-          "archived": null
-        },
-        {
-          "title": "Author, image2.jpg is a development error",
-          "url": "https://x.com/FTPKgame/status/1931024956046909798",
-          "date": "2025-06-06",
-          "archived": null
-        },
-        {
-          "title": "Escrow wallet, etherscan.io",
-          "url": "https://etherscan.io/address/0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc",
-          "date": "2026-08-27",
-          "archived": null
-        }
-      ],
-      "third_party_material": "no images, audio, or video shipped; the Game 12 audio track is a real music recording of undetermined origin and is not reproduced here; only short quoted author text and the site's own rule text are included",
-      "last_updated": "2026-09-07",
-      "folder": "2-mid-prizes/ftpk-season-2-300usdt"
-    },
-    {
-      "schema_version": 1,
       "slug": "keir-finlow-bates-blockchain-book-600ksats",
       "title": "Keir Finlow-Bates: Move Over Brokers Treasure Hunt",
       "tier": "mid",
@@ -2868,126 +2722,6 @@
       "third_party_material": "the course video and slide content are copyrighted and not reproduced; only short decoded clue text (the binary overlay message, the Morse and Wingdings decodes) is quoted in clues/author-posts.md",
       "last_updated": "2026-08-16",
       "folder": "2-mid-prizes/school-of-bitcoin-1msats"
-    },
-    {
-      "schema_version": 1,
-      "slug": "smith-lyle-moore-hunt-2-0-032btc",
-      "title": "Smith, Lyle & Moore Hunt #2: Glimmer",
-      "tier": "mid",
-      "status": "open",
-      "dead_end_reason": null,
-      "series": null,
-      "author": {
-        "name": "Smith, Lyle & Moore",
-        "handles": [
-          "site:smithlylemoore.com"
-        ],
-        "url": "https://www.smithlylemoore.com/treasure-hunt"
-      },
-      "published": {
-        "date": "2022-07-29",
-        "url": "https://www.smithlylemoore.com/treasure-hunt"
-      },
-      "chain": "bitcoin",
-      "prize": {
-        "amount": 0.031777,
-        "asset": "BTC",
-        "usd_estimate": 2002,
-        "usd_snapshot": "2026-08-16",
-        "note": "3,177,700 sats, funded in a single transaction on 2022-07-29, unspent"
-      },
-      "addresses": [
-        {
-          "address": "bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y",
-          "chain": "bitcoin",
-          "role": "escrow",
-          "label": "main",
-          "explorer": "https://mempool.space/address/bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y",
-          "expected": "3177700 sats",
-          "verified_on": "2026-08-16",
-          "verified_state": "funded-unspent"
-        },
-        {
-          "address": "bc1qax0hsnwnxl7393awtc3hsy0ftm6tg4tyk2nfja",
-          "chain": "bitcoin",
-          "role": "payout",
-          "label": "my wallet (destination if solved)",
-          "explorer": "https://mempool.space/address/bc1qax0hsnwnxl7393awtc3hsy0ftm6tg4tyk2nfja",
-          "expected": "n/a",
-          "verified_on": "2026-08-16",
-          "verified_state": "unknown"
-        }
-      ],
-      "puzzle_type": [
-        "bip39-seed",
-        "password-pages",
-        "web-tree"
-      ],
-      "target_format": "BIP39 12 words, English wordlist, plus a passphrase, BIP84 m/84'/0'/0'/0/0, P2WPKH",
-      "derivation": {
-        "summary": "12 BIP39 words plus a passphrase, scattered across 3 password-gated web pages, derived along BIP84 to a P2WPKH address matching the escrow; the author separately published the account xpub",
-        "oracle": "tools/oracle.py",
-        "oracle_certified": true,
-        "certified_against": "the published account xpub, whose m/0/0 P2WPKH address equals the escrow; a known-wrong BIP39 test vector is also confirmed to produce NO MATCH. The BIP39-mnemonic-to-seed leg has no known-good vector, since 0 of 12 words are held"
-      },
-      "difficulty_left": "insight",
-      "difficulty_note": "the 12 words and passphrase are locked behind 3 password-gated pages, each requiring a specific author-intended answer to a riddle rather than a decodable cipher; about 5,000 candidates have been tried across the 3 locks with 0 hits, none of them a certified exhaustive negative",
-      "tested_total": {
-        "candidates": 5000,
-        "families": 6,
-        "certified": false
-      },
-      "leads": [
-        {
-          "rank": 1,
-          "title": "retry the West lock in Title Case",
-          "cost": "minutes",
-          "status": "open"
-        },
-        {
-          "rank": 2,
-          "title": "retry the East lock on the exact Gandalf 'journey doesn't end here' phrasing",
-          "cost": "minutes",
-          "status": "open"
-        },
-        {
-          "rank": 3,
-          "title": "reverse image search the LifeFlashBeforeEyes.mp4 clip stills",
-          "cost": "hours",
-          "status": "open"
-        },
-        {
-          "rank": 4,
-          "title": "a fresh reading of the South lock's own slug pun",
-          "cost": "needs new information",
-          "status": "open"
-        }
-      ],
-      "solutions": [],
-      "artifacts": [],
-      "sources": [
-        {
-          "title": "Smith, Lyle & Moore, Treasure Hunt page",
-          "url": "https://www.smithlylemoore.com/treasure-hunt",
-          "date": "2022-07-29",
-          "archived": null
-        },
-        {
-          "title": "Bitcoin Treasure Hunt - 2021 (still unsolved)",
-          "url": "https://stacker.news/items/658645",
-          "date": "2024-08-23",
-          "archived": null
-        },
-        {
-          "title": "Escrow address",
-          "url": "https://mempool.space/address/bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y",
-          "date": "2026-08-16",
-          "archived": null
-        }
-      ],
-      "third_party_material": "no Wix page mirrors, no audio/video files, no Instagram media shipped; only 3 short verbatim riddle quotes (about 220 words total) with the site URL, and my own derived structure/pipeline data",
-      "last_updated": "2026-11-25",
-      "folder": "2-mid-prizes/smith-lyle-moore-hunt-2-0-032btc"
     },
     {
       "schema_version": 1,
@@ -4246,6 +3980,175 @@
     },
     {
       "schema_version": 1,
+      "slug": "ftpk-season-2-300usdt",
+      "title": "FTPK Season 2: Never-Ending",
+      "tier": "solved",
+      "status": "solved",
+      "dead_end_reason": null,
+      "series": "ftpk",
+      "author": {
+        "name": "FTPKgame",
+        "handles": [
+          "x:@FTPKgame"
+        ],
+        "url": "https://x.com/FTPKgame"
+      },
+      "published": {
+        "date": "2025-05-19",
+        "url": "https://x.com/FTPKgame/status/1924450289311961483"
+      },
+      "chain": "ethereum",
+      "prize": {
+        "amount": 305.930218,
+        "asset": "USDT",
+        "usd_estimate": 306,
+        "usd_snapshot": "2026-08-16",
+        "note": "ERC-20 USDT; 310.372091 USDT at the time of the sweep (the 305.930218 snapshot plus later small deposits)"
+      },
+      "addresses": [
+        {
+          "address": "0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc",
+          "chain": "ethereum",
+          "role": "escrow",
+          "label": "main",
+          "explorer": "https://etherscan.io/address/0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc",
+          "expected": "0 USDT (310.372091 USDT until 2026-09-10)",
+          "verified_on": "2026-12-11",
+          "verified_state": "swept"
+        }
+      ],
+      "puzzle_type": [
+        "bip39-seed",
+        "word-selection"
+      ],
+      "target_format": "12 English BIP39 words, BIP44 Ethereum m/44'/60'/0'/0/0, no passphrase, order recoverable offline once the word set is known",
+      "derivation": {
+        "summary": "solve each of 12 mini-games (ciphers, grids, an audio track) to get one BIP39 word each, then derive the standard BIP44 first Ethereum address and compare it to the escrow",
+        "oracle": "tools/oracle.py",
+        "oracle_certified": true,
+        "certified_against": "the author's own published worked example, mnemonic 'claim cycle staff clump domain judge boy session razor tiny shoulder coconut' deriving to 0x50D7e097e61121140c19871F06eA6FeB6d14105b"
+      },
+      "difficulty_left": "none",
+      "difficulty_note": "swept on 2026-09-10 by the escrow's own key (310.372091 USDT and 20.04 USDC out through a router call, then the remaining ETH); the author's Season 2 page is reported to say the game has been solved (issue #65); the 12 words have not been published; the readings and negatives stay as a record",
+      "leads": [
+        {
+          "rank": 1,
+          "title": "the solver posts the 12 words; credit goes to them",
+          "cost": "needs a person",
+          "status": "open"
+        },
+        {
+          "rank": 2,
+          "title": "apply the remaining live-page mechanics (Photopea on the Game 1 PSD, Game 2 two yellow thumbnails, Game 3 SW 1881 grids, Game 5 stage-2 12x12 block, Game 8 A9759, Game 10 four-city cluster); games 9/11/7 have working readings can/airport/nice",
+          "cost": "hours",
+          "status": "closed"
+        },
+        {
+          "rank": 3,
+          "title": "Game 12 audio as notes-to-digits; the page is live at the no-spaces hash and links FTPK.wav (43.6 s, no metadata, no spectrogram image)",
+          "cost": "hours",
+          "status": "closed"
+        },
+        {
+          "rank": 4,
+          "title": "author 8-of-12 offer on new.html is not a substitute for the 12-word on-chain oracle; use it only after eight oracle-grade words",
+          "cost": "hours",
+          "status": "closed"
+        }
+      ],
+      "solutions": [
+        {
+          "lot": "main",
+          "date": "2026-09-10",
+          "answer": "unknown (swept without a published solution)",
+          "key_material_disclosed": false,
+          "payout_txid": "0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971",
+          "payout_amount": "310.372091 USDT",
+          "payout_to": "0xb92fe925DC43a0ECdE6c8b1a2709c170Ec4fFf4f",
+          "explorer": "https://etherscan.io/tx/0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971"
+        }
+      ],
+      "artifacts": [],
+      "sources": [
+        {
+          "title": "\"Here we go for a new game, 300 USDT to win\"",
+          "url": "https://x.com/FTPKgame/status/1924450289311961483",
+          "date": "2025-05-19",
+          "archived": null
+        },
+        {
+          "title": "FTPK hub page",
+          "url": "https://findtheprivatekeys.vercel.app/",
+          "date": "2026-08-27",
+          "archived": null
+        },
+        {
+          "title": "Season 2 puzzle site",
+          "url": "https://findtheprivatekeys2.vercel.app/",
+          "date": "2026-08-27",
+          "archived": null
+        },
+        {
+          "title": "Season 4 hidden page cross-referencing Season 2 clues, including the Game 7 admission",
+          "url": "https://findtheprivatekeys4.vercel.app/servicecricketgloomattendsupremejumpannualeagerpulpprojectdiseaseround.html",
+          "date": "2026-08-27",
+          "archived": null
+        },
+        {
+          "title": "Author, Attack Challenge Mode post",
+          "url": "https://x.com/FTPKgame/status/1930610344247906356",
+          "date": "2025-06-05",
+          "archived": null
+        },
+        {
+          "title": "Author, last Season 2 clue (black knight)",
+          "url": "https://x.com/FTPKgame/status/1934183762079666297",
+          "date": "2025-06-15",
+          "archived": null
+        },
+        {
+          "title": "Author, naming N4Khjir and thedragon8383",
+          "url": "https://x.com/FTPKgame/status/1931006963740979489",
+          "date": "2025-06-06",
+          "archived": null
+        },
+        {
+          "title": "N4Khjir, Game 7 title Zero-based indexing",
+          "url": "https://x.com/N4Khjir/status/1927621189503005053",
+          "date": "2025-05-28",
+          "archived": null
+        },
+        {
+          "title": "N4Khjir, Game 11 Braille / +33 / French poem",
+          "url": "https://x.com/N4Khjir/status/1927623047076282678",
+          "date": "2025-05-28",
+          "archived": null
+        },
+        {
+          "title": "Author, image2.jpg is a development error",
+          "url": "https://x.com/FTPKgame/status/1931024956046909798",
+          "date": "2025-06-06",
+          "archived": null
+        },
+        {
+          "title": "Escrow wallet, etherscan.io",
+          "url": "https://etherscan.io/address/0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc",
+          "date": "2026-08-27",
+          "archived": null
+        },
+        {
+          "title": "issue #65, solve reported by Vespeuz",
+          "url": "https://github.com/floflo777/open-crypto-puzzles/issues/65",
+          "date": "2026-12-09",
+          "archived": null
+        }
+      ],
+      "third_party_material": "no images, audio, or video shipped; the Game 12 audio track is a real music recording of undetermined origin and is not reproduced here; only short quoted author text and the site's own rule text are included",
+      "last_updated": "2026-12-11",
+      "folder": "4-solved/ftpk-season-2-300usdt"
+    },
+    {
+      "schema_version": 1,
       "slug": "ftpk-season-4-166usdc",
       "title": "FTPK Season 4: Something in Common",
       "tier": "solved",
@@ -4753,6 +4656,145 @@
       "third_party_material": "The puzzle page and 4 target review articles are the site's own published pages; only short verbatim hints and a table of the marked words are included, no full page content.",
       "last_updated": "2026-08-21",
       "folder": "4-solved/luckylurker-seed-riddles-80ksats"
+    },
+    {
+      "schema_version": 1,
+      "slug": "smith-lyle-moore-hunt-2-0-032btc",
+      "title": "Smith, Lyle & Moore Hunt #2: Glimmer",
+      "tier": "solved",
+      "status": "solved",
+      "dead_end_reason": null,
+      "series": null,
+      "author": {
+        "name": "Smith, Lyle & Moore",
+        "handles": [
+          "site:smithlylemoore.com"
+        ],
+        "url": "https://www.smithlylemoore.com/treasure-hunt"
+      },
+      "published": {
+        "date": "2022-07-29",
+        "url": "https://www.smithlylemoore.com/treasure-hunt"
+      },
+      "chain": "bitcoin",
+      "prize": {
+        "amount": 0.031777,
+        "asset": "BTC",
+        "usd_estimate": 2002,
+        "usd_snapshot": "2026-08-16",
+        "note": "3,177,700 sats, funded in a single transaction on 2022-07-29, swept on 2026-10-22"
+      },
+      "addresses": [
+        {
+          "address": "bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y",
+          "chain": "bitcoin",
+          "role": "escrow",
+          "label": "main",
+          "explorer": "https://mempool.space/address/bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y",
+          "expected": "0 sats (3,177,700 sats until 2026-10-22)",
+          "verified_on": "2026-12-11",
+          "verified_state": "swept"
+        }
+      ],
+      "puzzle_type": [
+        "bip39-seed",
+        "password-pages",
+        "web-tree"
+      ],
+      "target_format": "BIP39 12 words, English wordlist, plus a passphrase, BIP84 m/84'/0'/0'/0/0, P2WPKH",
+      "derivation": {
+        "summary": "12 BIP39 words plus a passphrase, scattered across 3 password-gated web pages, derived along BIP84 to a P2WPKH address matching the escrow; the author separately published the account xpub",
+        "oracle": "tools/oracle.py",
+        "oracle_certified": true,
+        "certified_against": "the published account xpub, whose m/0/0 P2WPKH address equals the escrow; a known-wrong BIP39 test vector is also confirmed to produce NO MATCH; since the 2026-10-22 solve, the published 12 words plus passphrase reproduce the xpub and the escrow end to end"
+      },
+      "difficulty_left": "none",
+      "difficulty_note": "swept on 2026-10-22 (block 972,547, 3,176,780 sats to 1NJ37J3MtrBt9VdxHUTVbwusYB4VuLaCk9); a write-up posted in issue #51 gives the 12 words and the passphrase, which I reproduced against the published xpub and the escrow; the 12th word fails the BIP39 checksum; my lock negatives stay as a record of what the three riddle answers are not",
+      "tested_total": {
+        "candidates": 5000,
+        "families": 6,
+        "certified": false
+      },
+      "leads": [
+        {
+          "rank": 1,
+          "title": "retry the West lock in Title Case",
+          "cost": "minutes",
+          "status": "closed"
+        },
+        {
+          "rank": 2,
+          "title": "retry the East lock on the exact Gandalf 'journey doesn't end here' phrasing",
+          "cost": "minutes",
+          "status": "closed"
+        },
+        {
+          "rank": 3,
+          "title": "reverse image search the LifeFlashBeforeEyes.mp4 clip stills",
+          "cost": "hours",
+          "status": "closed"
+        },
+        {
+          "rank": 4,
+          "title": "a fresh reading of the South lock's own slug pun",
+          "cost": "needs new information",
+          "status": "closed"
+        }
+      ],
+      "solutions": [
+        {
+          "lot": "main",
+          "date": "2026-10-22",
+          "answer": "when you depart find mystery discover music need love fortune safe sea, passphrase immortal (BIP84 m/84'/0'/0'/0/0; the phrase fails the BIP39 checksum)",
+          "key_material_disclosed": true,
+          "payout_txid": "8232754516a50aa917984fbe147431675ead1306cfb2597a0e0b21670a495c44",
+          "payout_amount": "3176780 sats",
+          "payout_to": "1NJ37J3MtrBt9VdxHUTVbwusYB4VuLaCk9",
+          "explorer": "https://mempool.space/tx/8232754516a50aa917984fbe147431675ead1306cfb2597a0e0b21670a495c44"
+        }
+      ],
+      "artifacts": [],
+      "sources": [
+        {
+          "title": "Smith, Lyle & Moore, Treasure Hunt page",
+          "url": "https://www.smithlylemoore.com/treasure-hunt",
+          "date": "2022-07-29",
+          "archived": null
+        },
+        {
+          "title": "Bitcoin Treasure Hunt - 2021 (still unsolved)",
+          "url": "https://stacker.news/items/658645",
+          "date": "2024-08-23",
+          "archived": null
+        },
+        {
+          "title": "Escrow address",
+          "url": "https://mempool.space/address/bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y",
+          "date": "2026-08-16",
+          "archived": null
+        },
+        {
+          "title": "issue #50, sweep reported by cinclancr",
+          "url": "https://github.com/floflo777/open-crypto-puzzles/issues/50",
+          "date": "2026-10-22",
+          "archived": null
+        },
+        {
+          "title": "issue #51, sweep reported by gpt4omni, solver write-up posted by doyoindah7",
+          "url": "https://github.com/floflo777/open-crypto-puzzles/issues/51",
+          "date": "2026-10-24",
+          "archived": null
+        },
+        {
+          "title": "Solver write-up, The Misnumbered Bottle and the Midnight Vampire",
+          "url": "https://github.com/user-attachments/files/33898362/WRITEUP_PUBLIC_STORY_EN.md",
+          "date": "2026-10-24",
+          "archived": null
+        }
+      ],
+      "third_party_material": "no Wix page mirrors, no audio/video files, no Instagram media shipped; only 3 short verbatim riddle quotes (about 220 words total) with the site URL, and my own derived structure/pipeline data",
+      "last_updated": "2026-12-11",
+      "folder": "4-solved/smith-lyle-moore-hunt-2-0-032btc"
     },
     {
       "schema_version": 1,
