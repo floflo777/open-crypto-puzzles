@@ -179,3 +179,4 @@ Confirmation block: 965998 (2026-09-08 UTC, 2026-09-07 America/New_York).
 - [Escrow address](https://mempool.space/address/bc1q94ecsn0qk8lap2gefrycnms3ruepy889z969a6)
 
 - [User payout transaction](https://mempool.space/tx/bd3b088164ae32458b97b917af8fab14056461c5e954499f7bd4cf3a67d6c5f4)
+- [Escrow state read from a Bitcoin Core node, checked daily](https://writteninbitcoin.com/en/puzzles/bitcoin-movie-enigma)

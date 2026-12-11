@@ -243,6 +243,7 @@ vectors were not.
 - Galaxy Research, first public report, X, 2026-08-23: https://x.com/glxyresearch/status/2091349771952742566
 - crypto.news, 2026-08-23: https://crypto.news/bitcoin-puzzle-hides-wallet-key-in-genesis-block-data/
 - Tools named by the author: https://iancoleman.io/bip39/ and https://github.com/OogaBoogaX/entropylab
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/genesis-block
 
 Credits: @Schum-io (PR #44) for the solution and `tools/verify_solution.py`; @BorisLoveDev (PR #21) for the six 2026-09-05 bounded constructions; the players who
 paid for the questions quoted above.

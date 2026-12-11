@@ -381,3 +381,4 @@ Full notes: [analysis/leads.md](analysis/leads.md).
 - Reddit discussion, r/bitcoinpuzzles: https://www.reddit.com/r/bitcoinpuzzles/comments/bf7siz/gsmgio_5_btc_puzzle_challenge/
 - Reddit discussion, r/bitcoinpuzzles: https://www.reddit.com/r/bitcoinpuzzles/comments/dfwcqk/gsmgio_5_btc_puzzle/
 - Community-maintained stage documentation: https://github.com/puzzlehunt/gsmgio-5btc-puzzle
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/gsmg-io

@@ -145,3 +145,4 @@ credit here.
 - "New Money" show listing, Artsy (archived 2018-09-21): http://web.archive.org/web/20180921114353/https://www.artsy.net/show/hijinx-new-money
 - "New Money" show listing showing COG's $14,000 price (archived 2018-03-24): http://web.archive.org/web/20180324080626/https://www.artsy.net/show/hijinx-new-money
 - ESCAPUZZLED Podcast, episode 7, 2024-08-14: https://www.youtube.com/watch?v=nAz4DogvdPA
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/andy-bauch-new-money
