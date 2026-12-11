@@ -197,6 +197,14 @@ Reproduced 2026-08-16.
 11. Block 76's solver (2026-08-17) swept it from an active wallet whose only puzzle
     input is that block; no other Aoi escrow was touched. That person holds the
     exact serialization convention of a final Aoi block, which nobody else does.
+12. The one paragraph id of the "Second" chapter that does not equal the MD5 of its text,
+    `8b71bade9685d3388452bc4755b06a0d` on the second `"What?"`, is not an edit. Wattpad
+    gives a repeated paragraph the id `MD5(<id of the first copy> + "1")`:
+    `MD5("\"What?\"")` is `184826be0ea6837abb5851807f7a9e2b` and
+    `MD5("184826be0ea6837abb5851807f7a9e2b1")` is `8b71bade...`, recomputed 2026-12-11.
+    Rule found by @blue-horikon, duplicate pattern first described by
+    @gucci-strollers-2024-baller-4life (issue #39). So all 273 paragraph ids are consistent
+    with the text Wattpad serves today.
 
 ## What has been tested
 
