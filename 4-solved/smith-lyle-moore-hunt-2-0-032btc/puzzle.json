@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "slug": "smith-lyle-moore-hunt-2-0-032btc",
+  "title": "Smith, Lyle & Moore Hunt #2: Glimmer",
+  "tier": "solved",
+  "status": "solved",
+  "dead_end_reason": null,
+  "series": null,
+  "author": {
+    "name": "Smith, Lyle & Moore",
+    "handles": [
+      "site:smithlylemoore.com"
+    ],
+    "url": "https://www.smithlylemoore.com/treasure-hunt"
+  },
+  "published": {
+    "date": "2022-07-29",
+    "url": "https://www.smithlylemoore.com/treasure-hunt"
+  },
+  "chain": "bitcoin",
+  "prize": {
+    "amount": 0.031777,
+    "asset": "BTC",
+    "usd_estimate": 2002,
+    "usd_snapshot": "2026-08-16",
+    "note": "3,177,700 sats, funded in a single transaction on 2022-07-29, swept on 2026-10-22"
+  },
+  "addresses": [
+    {
+      "address": "bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y",
+      "chain": "bitcoin",
+      "role": "escrow",
+      "label": "main",
+      "explorer": "https://mempool.space/address/bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y",
+      "expected": "0 sats (3,177,700 sats until 2026-10-22)",
+      "verified_on": "2026-12-11",
+      "verified_state": "swept"
+    }
+  ],
+  "puzzle_type": [
+    "bip39-seed",
+    "password-pages",
+    "web-tree"
+  ],
+  "target_format": "BIP39 12 words, English wordlist, plus a passphrase, BIP84 m/84'/0'/0'/0/0, P2WPKH",
+  "derivation": {
+    "summary": "12 BIP39 words plus a passphrase, scattered across 3 password-gated web pages, derived along BIP84 to a P2WPKH address matching the escrow; the author separately published the account xpub",
+    "oracle": "tools/oracle.py",
+    "oracle_certified": true,
+    "certified_against": "the published account xpub, whose m/0/0 P2WPKH address equals the escrow; a known-wrong BIP39 test vector is also confirmed to produce NO MATCH; since the 2026-10-22 solve, the published 12 words plus passphrase reproduce the xpub and the escrow end to end"
+  },
+  "difficulty_left": "none",
+  "difficulty_note": "swept on 2026-10-22 (block 972,547, 3,176,780 sats to 1NJ37J3MtrBt9VdxHUTVbwusYB4VuLaCk9); a write-up posted in issue #51 gives the 12 words and the passphrase, which I reproduced against the published xpub and the escrow; the 12th word fails the BIP39 checksum; my lock negatives stay as a record of what the three riddle answers are not",
+  "tested_total": {
+    "candidates": 5000,
+    "families": 6,
+    "certified": false
+  },
+  "leads": [
+    {
+      "rank": 1,
+      "title": "retry the West lock in Title Case",
+      "cost": "minutes",
+      "status": "closed"
+    },
+    {
+      "rank": 2,
+      "title": "retry the East lock on the exact Gandalf 'journey doesn't end here' phrasing",
+      "cost": "minutes",
+      "status": "closed"
+    },
+    {
+      "rank": 3,
+      "title": "reverse image search the LifeFlashBeforeEyes.mp4 clip stills",
+      "cost": "hours",
+      "status": "closed"
+    },
+    {
+      "rank": 4,
+      "title": "a fresh reading of the South lock's own slug pun",
+      "cost": "needs new information",
+      "status": "closed"
+    }
+  ],
+  "solutions": [
+    {
+      "lot": "main",
+      "date": "2026-10-22",
+      "answer": "when you depart find mystery discover music need love fortune safe sea, passphrase immortal (BIP84 m/84'/0'/0'/0/0; the phrase fails the BIP39 checksum)",
+      "key_material_disclosed": true,
+      "payout_txid": "8232754516a50aa917984fbe147431675ead1306cfb2597a0e0b21670a495c44",
+      "payout_amount": "3176780 sats",
+      "payout_to": "1NJ37J3MtrBt9VdxHUTVbwusYB4VuLaCk9",
+      "explorer": "https://mempool.space/tx/8232754516a50aa917984fbe147431675ead1306cfb2597a0e0b21670a495c44"
+    }
+  ],
+  "artifacts": [],
+  "sources": [
+    {
+      "title": "Smith, Lyle & Moore, Treasure Hunt page",
+      "url": "https://www.smithlylemoore.com/treasure-hunt",
+      "date": "2022-07-29",
+      "archived": null
+    },
+    {
+      "title": "Bitcoin Treasure Hunt - 2021 (still unsolved)",
+      "url": "https://stacker.news/items/658645",
+      "date": "2024-08-23",
+      "archived": null
+    },
+    {
+      "title": "Escrow address",
+      "url": "https://mempool.space/address/bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y",
+      "date": "2026-08-16",
+      "archived": null
+    },
+    {
+      "title": "issue #50, sweep reported by cinclancr",
+      "url": "https://github.com/floflo777/open-crypto-puzzles/issues/50",
+      "date": "2026-10-22",
+      "archived": null
+    },
+    {
+      "title": "issue #51, sweep reported by gpt4omni, solver write-up posted by doyoindah7",
+      "url": "https://github.com/floflo777/open-crypto-puzzles/issues/51",
+      "date": "2026-10-24",
+      "archived": null
+    },
+    {
+      "title": "Solver write-up, The Misnumbered Bottle and the Midnight Vampire",
+      "url": "https://github.com/user-attachments/files/33898362/WRITEUP_PUBLIC_STORY_EN.md",
+      "date": "2026-10-24",
+      "archived": null
+    }
+  ],
+  "third_party_material": "no Wix page mirrors, no audio/video files, no Instagram media shipped; only 3 short verbatim riddle quotes (about 220 words total) with the site URL, and my own derived structure/pipeline data",
+  "last_updated": "2026-12-11"
+}

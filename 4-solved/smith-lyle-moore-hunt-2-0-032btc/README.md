@@ -1,4 +1,17 @@
-# Smith, Lyle & Moore Hunt #2: Glimmer (0.031777 BTC, [OPEN])
+# Smith, Lyle & Moore Hunt #2: Glimmer (0.031777 BTC, [SOLVED])
+
+Solved on 2026-10-22. The escrow was swept that day (block 972,547,
+[tx `82327545`](https://mempool.space/tx/8232754516a50aa917984fbe147431675ead1306cfb2597a0e0b21670a495c44)),
+3,176,780 sats to `1NJ37J3MtrBt9VdxHUTVbwusYB4VuLaCk9`. Reported in
+[issue #50](https://github.com/floflo777/open-crypto-puzzles/issues/50) by cinclancr and
+[issue #51](https://github.com/floflo777/open-crypto-puzzles/issues/51) by gpt4omni; the solver
+write-up was posted in issue #51 by doyoindah7. I reproduced the published words and passphrase
+against the escrow, see [Solution](#solution).
+
+My own framing below was wrong on the main point: it puts all 12 words and the passphrase
+behind the three riddle locks. The write-up reads 11 words off the three East bottle pages,
+takes the 12th from the hunt's refrain and the passphrase from two hidden pages. The research
+is kept as it stood.
 
 The band Smith, Lyle & Moore funded a second treasure hunt on their Wix site on 2022-07-29,
 after a first hunt a reader solved and swept. The site is a roughly 70-page maze of
@@ -19,8 +32,8 @@ cryptography.
 | Prize | 0.031777 BTC (about $2,002 at BTC = $63,000, 2026-08-16) |
 | Chain | bitcoin |
 | Escrow | `bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y` ([mempool.space](https://mempool.space/address/bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y)) |
-| Last on-chain check | 2026-08-16: funded and unspent (3,177,700 sats received, 0 spent, 1 transaction) |
-| Status | OPEN |
+| Last on-chain check | 2026-12-11: swept on 2026-10-22 (3,177,700 sats received 2022-07-29, all spent) |
+| Status | SOLVED |
 | Puzzle type | bip39-seed, password-pages, web-tree |
 | Target format | BIP39 12 words, English wordlist, plus a passphrase, BIP84 `m/84'/0'/0'/0/0`, P2WPKH |
 | Certified oracle | yes: `tools/oracle.py --selftest` (certified against the published account xpub, whose m/0/0 P2WPKH address equals the escrow; see "Certified against" for the scope this does and does not cover) |
@@ -145,6 +158,39 @@ lock's format).
 
 Full notes: [analysis/leads.md](analysis/leads.md).
 
+## Solution
+
+```
+when you depart find mystery discover music need love fortune safe sea
+passphrase: immortal
+path: m/84'/0'/0'/0/0
+```
+
+`python3 tools/oracle.py "<the 12 words>" "immortal"` prints `MATCH`: the account xpub equals
+the published xpub and the address equals the escrow. Reproduced 2026-12-11; the same words
+with a different passphrase print `NO MATCH`. The phrase fails the BIP39 checksum, so any
+search that filtered on the checksum would have dropped it.
+
+The route, as told in the
+[write-up](https://github.com/user-attachments/files/33898362/WRITEUP_PUBLIC_STORY_EN.md)
+(it credits a team it names Hunter, Zippy and Nemo, plus a human coordinator). I have not
+re-walked the pages, so everything in this list is the write-up's account, not mine:
+
+- Words 1 to 11 come from the three East bottle pages. Bottle 1 gives five words
+  (`when you depart find mystery`). Bottle 2 gives four, labeled 5 to 8
+  (`discover music need love`); the labels are off by one and the words are really 6 to 9.
+  Bottle 3 gives `10 = fortune, 11 = safe`.
+- Word 12, `sea`, is taken from the hunt's refrain ("Amphitrite should take better care of
+  the sea").
+- The passphrase is not behind the "email us for the final step" prompt. Two hidden pages,
+  `/vampire` and `/vampireb`, were created about 80 seconds after the `/glimmer` page and
+  preview an unreleased song, Vampire. Hunt #1 used the same pattern (a preview lyric, "when
+  final stars explode", for the password `supernova`); here the lyric "I never changed, lost
+  in time while everyone grew old" gives `immortal`.
+
+What I can check without the pages is the result, and it holds. If the solver reads this and
+wants a different credit line or a link to their own copy of the write-up, open an issue.
+
 ## Files in this folder
 
 | Path | What it is |
@@ -162,6 +208,7 @@ Full notes: [analysis/leads.md](analysis/leads.md).
 
 - Smith, Lyle & Moore, Treasure Hunt page, smithlylemoore.com, 2022-07-29: https://www.smithlylemoore.com/treasure-hunt
 - "Bitcoin Treasure Hunt - 2021 (still unsolved)", stacker.news item 658645, @DrStacker, 2024-08-23: https://stacker.news/items/658645
+- Solver write-up, "The Misnumbered Bottle and the Midnight Vampire", posted in issue #51, 2026-10-24: https://github.com/user-attachments/files/33898362/WRITEUP_PUBLIC_STORY_EN.md
 - Escrow address, mempool.space: https://mempool.space/address/bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y
 
-Credits: @Neopram (issue #48): the direct lock URLs, the exact South chain passwords and 31 lock negatives, recorded in `analysis/mechanism.md` and `analysis/tested.md` as contributed.
+Credits: @cinclancr (issue #50) and @gpt4omni (issue #51) for reporting the sweep, @doyoindah7 (issue #51) for posting the write-up. @Neopram (issue #48): the direct lock URLs, the exact South chain passwords and 31 lock negatives, recorded in `analysis/mechanism.md` and `analysis/tested.md` as contributed.
