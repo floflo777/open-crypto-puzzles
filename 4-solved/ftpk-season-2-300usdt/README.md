@@ -1,4 +1,10 @@
-# FTPK Season 2: Never-Ending (305.930218 USDT, [OPEN])
+# FTPK Season 2: Never-Ending (305.930218 USDT, [SOLVED])
+
+Solved on 2026-09-10 by someone else. The escrow signed its own transactions that day: the full
+USDT balance left in [tx `0x06d2e114`](https://etherscan.io/tx/0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971),
+so whoever moved it held the key the 12 words derive. Reported in
+[issue #65](https://github.com/floflo777/open-crypto-puzzles/issues/65) by Vespeuz. The 12 words
+have not been published. The research is kept as it stood.
 
 FTPKgame (@FTPKgame on X) launched the second season of this puzzle series on
 2025-05-19: 12 mini-games, each worth one English BIP39 word, that together derive the
@@ -22,8 +28,8 @@ on-chain oracle yet.
 | Prize | 305.930218 USDT (about $306, stablecoin, 2026-08-16) |
 | Chain | ethereum |
 | Escrow | `0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc` ([explorer](https://etherscan.io/address/0xb5fe4f1b6cb2bbe6a327f8c68f370da7df18b2dc)) |
-| Last on-chain check | 2026-08-27: USDT balance 305.930218, native ETH 0, 0 outgoing transactions ever |
-| Status | OPEN |
+| Last on-chain check | 2026-12-11: swept on 2026-09-10, USDT balance 0 (0 outgoing transactions before that day) |
+| Status | SOLVED |
 | Puzzle type | bip39-seed, word-selection |
 | Target format | 12 English BIP39 words, BIP44 `m/44'/60'/0'/0/0`, no passphrase |
 | Certified oracle | yes: `tools/oracle.py --selftest` (certified against the author's own Game 11 worked example) |
@@ -146,6 +152,29 @@ Full ledger in [analysis/tested.md](analysis/tested.md). Summary:
    (hours). `new.html` says the author will fill the rest through the paid checker.
    That is not a substitute for `tools/oracle.py`, which still needs twelve valid
    words.
+
+## Solution
+
+Swept on 2026-09-10 between 17:40 and 17:53 UTC, in transactions signed by the escrow itself:
+
+- 310.372091 USDT out in [tx `0x06d2e114`](https://etherscan.io/tx/0x06d2e114ed75c77b71f71d291ea6cf59160d450169899bcd4a5d0a1223e3e971)
+  (17:49 UTC), a `transferAndMulticall` router call, tokens to
+  `0xb92fe925DC43a0ECdE6c8b1a2709c170Ec4fFf4f`. That is the 305.930218 USDT of my snapshot plus
+  three later deposits.
+- 20.04 USDC out the same way in [tx `0xf703fa5c`](https://etherscan.io/tx/0xf703fa5c67c0c31f49e7ea3c04471dd030b0ba5349450e4077824da5720c524a)
+  (17:52 UTC). Ten small USDC deposits had reached the escrow between 2026-08-13 and 2026-09-10.
+- 0.134884 ETH out to `0x14AaF6444DaA7ae0cB6C669F11D70578d465BFCB` in
+  [tx `0x818a0568`](https://etherscan.io/tx/0x818a056846de491e557f1a6f6bd202404a7f52cdce3843f33b6238839cda5325)
+  (17:52 UTC), which emptied the address.
+
+The address had never signed anything before that day. Vespeuz (issue #65) quotes the author's
+Season 2 page as now saying "Since the game has been solved, if you're playing just for fun,
+feel free to contact me for word verification, help, etc."; the site sits behind a bot check
+and I could not load it, so I take the quote as given. The on-chain part I checked myself.
+
+The 12 words and their order have not been published. None of my three working readings
+(`can`, `airport`, `nice`) is confirmed or refuted by this. If the solver reads this, a
+write-up gets full credit here.
 
 ## Files in this folder
 
