@@ -158,3 +158,4 @@ Full notes: [analysis/leads.md](analysis/leads.md).
 - Stevens, Bursztein, Karpman, Albertini, Markov, ["The first collision for full SHA-1"](https://shattered.io), 2017-02-23
 - [mempool.space](https://mempool.space/tx/9ec2a0db0c4c3423a6b2c3cb2a26fc626b037121b4b5f3f57b08916196ff14e0), SHA-1 bounty claiming transaction, checked 2026-08-16
 - [mempool.space](https://mempool.space/address/35Snmmy3uhaer2gTboc81ayCip4m9DT4ko), the 4 live escrow addresses, checked 2026-08-16
+- [writteninbitcoin.com](https://writteninbitcoin.com/en/puzzles/hash-collision-bounties), escrow state read from a Bitcoin Core node, checked daily

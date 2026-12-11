@@ -126,3 +126,4 @@ the solver reads this, a write-up gets full credit here.
 - WONDERABBIT on Nostr: https://njump.me/npub1gclc9l83teatpeymmyawc8u4mzal9r0kvh58hq9rwvfy7ys2qn4sr6wdfh
 - Escrow address: https://mempool.space/address/bc1q3nxe7436s3mlrkyrg3uv2a40yt5dcmfu7tggx5
 - Fountain podcast, "Prometheus in Bloomsbury": https://fountain.fm/episode/j1EqMSvXTVqCfAo7b9eH
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/wonderabbit-prometheus

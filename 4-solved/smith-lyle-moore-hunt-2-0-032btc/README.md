@@ -210,5 +210,6 @@ wants a different credit line or a link to their own copy of the write-up, open 
 - "Bitcoin Treasure Hunt - 2021 (still unsolved)", stacker.news item 658645, @DrStacker, 2024-08-23: https://stacker.news/items/658645
 - Solver write-up, "The Misnumbered Bottle and the Midnight Vampire", posted in issue #51, 2026-10-24: https://github.com/user-attachments/files/33898362/WRITEUP_PUBLIC_STORY_EN.md
 - Escrow address, mempool.space: https://mempool.space/address/bc1q0akdjvrc2csau2n3gyxa3xcq0fss852x997m9y
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/glimmer
 
 Credits: @cinclancr (issue #50) and @gpt4omni (issue #51) for reporting the sweep, @doyoindah7 (issue #51) for posting the write-up. @Neopram (issue #48): the direct lock URLs, the exact South chain passwords and 31 lock negatives, recorded in `analysis/mechanism.md` and `analysis/tested.md` as contributed.
