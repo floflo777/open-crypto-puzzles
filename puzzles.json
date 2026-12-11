@@ -2277,6 +2277,12 @@
           "title": "Segment 2: identify the six pictograms of clue 5",
           "cost": "needs a person who recognises the drawings",
           "status": "open"
+        },
+        {
+          "rank": 6,
+          "title": "The sand text of Beach.png (two coordinate pairs with strings, one without) as a worked example for clue 3",
+          "cost": "minutes per reading",
+          "status": "open"
         }
       ],
       "solutions": [],
@@ -2411,7 +2417,7 @@
         }
       ],
       "third_party_material": "Only the author's own published puzzle files are shipped here: the nine clue images served by p2gtreasure.com, the site banner, and the two lossless carriers Beach.png and Ship.png that his QR codes point at. Not shipped, and not to be added: the game demo p2g_demo.zip (134 MB, Google Drive, the author's own but far over the repository size limits), the album audio embedded in it or published on Spotify and iTunes, any frame or transcript of the 1997 film Titanic that the clue 7 montage is built from, and the audio of the author's YouTube video EojQgdZeTyM. All four are linked by URL instead. The clue poems are quoted in short excerpts only, in clues/author-posts.md.",
-      "last_updated": "2026-09-12",
+      "last_updated": "2026-12-11",
       "folder": "2-mid-prizes/path-to-greatness-treasure-hunt-3ltc"
     },
     {

@@ -120,6 +120,32 @@ below is: what 16, or 8, or 24 characters exactly does it produce.
   have to do that work, and "a symbol that's flown" in a maritime puzzle suggests the
   international code of signals, where each flag stands for a letter. Untested.
 
+## 6. The sand text of `Beach.png` as a worked example for clue 3
+
+- **Cost**: minutes per reading.
+- **What it is**: `Beach.png` has text drawn in the sand in three light shades (README, fact
+  13). It reads `BlUE=hERRing`, a grid legend `0,0 - 9,0` over `0,9 - 9,9`, three coordinate
+  pairs `5,6`, `1,4` and `3,0`, and two strings, `G0dcbA-A` next to `1,4` and `B0fgFK-FC`
+  next to `3,0`. Found by @deviceio121, confirmed pixel by pixel by @worattanasathaporn
+  (issue #53); I reproduced the two strings, `3,0` and the legend's top line.
+- **Contributed observations, not re-derived by me**: @worattanasathaporn: under the legend's
+  (x,y) convention, `1,4` and `3,0` are the two cells of the clue 3 grid (`6>` and `8v`)
+  whose first jump passes over stars 1 and 3, which reads as example and output, with `5,6`
+  left as the question. He also reports no such text in the lossless demo textures of the
+  other panels, nor in the green and blue channels of `Ship.png`. @Schum-io: walking from
+  any arrow cell and following each instruction never lands on a star and ends in a loop;
+  stars are only crossed mid-move, from (1,4) `6>` crosses star 1 after 5 cells, from (3,0)
+  `8v` crosses star 3 after 1 cell, and from the top left corner the walk
+  `7v 2> 3^ 3> 4^ 1> 5v` crosses star 1 after 4 cells of its last move.
+- **Why it ranks here**: it is the only place where the author appears to show an input next
+  to an output, and `G0dcbA-A` has the 8 characters `wasd` needs. It ranks last because
+  `BlUE=hERRing` sits in the same picture and may be telling the reader the whole thing is a
+  decoy.
+- **What would confirm it**: a rule that turns `1,4` into `G0dcbA-A` and `3,0` into
+  `B0fgFK-FC` on the clue 3 grid; its output for `5,6` is then tested against segment 3.
+- **What would kill it**: nothing cleanly, short of the author saying it is a red herring.
+- **Status**: open, untested.
+
 ## Closed, kept here so they are not retried
 
 - **The author will provide a hint.** He wrote on the old rules page, in 2021, "The first and

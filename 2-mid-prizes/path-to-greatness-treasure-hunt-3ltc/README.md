@@ -172,7 +172,8 @@ core in Python.
 5. Clue 6's carrier is audio, not an image. `Beach.png` has no low bit plane signature at all
    (24 bit planes checked in both scan directions, nothing after the IEND chunk, and the sand
    grain co-varies across red, green and blue, which is a drawn texture and not a payload).
-   The poem says "Note the first fifteen you hear".
+   The poem says "Note the first fifteen you hear". I stopped at "drawn texture" too early:
+   the sand also holds drawn text, see fact 13.
 6. The melody of clue 6 is the opening of the author's own YouTube video "Seconds of Dream -
    Path to Greatness Soundtrack" (2019), which is monophonic, one held note at a time, while
    the album version embedded in the game has a median polyphony of 4.78 simultaneous notes.
@@ -208,6 +209,15 @@ core in Python.
     audio clip extracted from the game. Track 1 is "Few and Far Between", which is the IV of
     segment 1 and starts at t = 0. Three of the four IVs are tracks on it; `colors_on_leaves`
     is on neither of the author's two albums, which fits clue 7 being an image and not audio.
+13. `Beach.png` has small text drawn in the sand, in three near-identical light shades,
+    (230,221,183), (231,222,184) and (229,220,182). Keeping only those colours, and only
+    pixels with a lit 4-neighbour, makes it legible. Found by @deviceio121 and confirmed pixel
+    by pixel by @worattanasathaporn (issue #53). I re-ran the mask on the file in `clues/` and
+    read `G0dcbA-A` (x 359 to 395, y 269), `B0fgFK-FC` (x 200 to 240, y 291), `3,0` and the
+    top of a grid legend `0,0 - 9,0`. The rest is their reading, which the two of them agree
+    on: `BlUE=hERRing` in the wet sand, the legend's bottom line `0,9 - 9,9` (a 10 by 10 grid,
+    origin top left), `5,6` and `1,4`. My earlier pass looked at bit planes and at two colour
+    clusters and called the sand a dithered gradient. That was wrong.
 
 ## What has been tested
 
@@ -229,7 +239,7 @@ a clue, and the reading is what failed.
 | The hidden image of `Ship.png` comes from a texture inside the game | 198 extracted textures, SSIM and correlation, mirrored and not | image comparison | best real score 0.106 | yes: planted copy scores 1.000 | 2026-09-08 |
 | The two faces are real Titanic passengers or crew | about 700 targeted photographs, including the 206 portrait plates of the 1911 source volume | SSIM then FaceNet | best real score 0.76, later explained: they are actors | yes: witnesses score 0.92 to 0.99 | 2026-09-09 |
 | `ship` is a string written inside the hidden image | not a count: a legibility witness | 24 characters planted at the real size and the real contrast are re-read, even at 61 percent of it; nothing comparable is present | the image carries a picture, not text | yes | 2026-09-08 |
-| `Beach.png` carries image steganography | 24 bit planes in 2 scan directions, local contrast at 6, 12 and 25 times, bytes after IEND | pixel analysis | nothing, and the carrier is audio | yes | 2026-09-08 |
+| `Beach.png` carries image steganography | 24 bit planes in 2 scan directions, local contrast at 6, 12 and 25 times, bytes after IEND | pixel analysis | no bit plane payload; this pass missed the text drawn in the sand (fact 13), so it only rules out LSB-style hiding | yes | 2026-09-08 |
 | Segment 4, wave F | 6,110,000,000 ordered pairs | CPU harness | exit code 0 but no verdict line was written | **uncertified, does not count** | 2026-09-08 |
 
 ## Open leads, ranked
@@ -269,6 +279,14 @@ Full notes in [analysis/leads.md](analysis/leads.md).
    numbers are instead track and letter indexes, as clue 8's certified rule suggests, then
    naming the icons is what unlocks the reading. Someone who recognises the drawings settles
    this in a minute.
+6. **The sand text of `Beach.png` as a worked example for clue 3** (minutes per reading).
+   The sand gives two coordinate pairs each sitting next to a string (`1,4` by `G0dcbA-A`,
+   `3,0` by `B0fgFK-FC`) and a third pair, `5,6`, with no string. @worattanasathaporn notes
+   that under the legend's (x,y) convention, `1,4` and `3,0` are the two cells of the clue 3
+   grid whose first jump passes over stars 1 and 3. If the strings are example outputs, `5,6`
+   is the question and its answer is a candidate for `wasd` (`G0dcbA-A` is 8 characters, the
+   length `wasd` needs; `B0fgFK-FC` is 9). `BlUE=hERRing` may mark part of this as a decoy.
+   Untested.
 
 ## Files in this folder
 
@@ -302,3 +320,5 @@ Full notes in [analysis/leads.md](analysis/leads.md).
 - "Seconds of Dream - Path to Greatness Soundtrack", YouTube, 2019-03-18, the monophonic opening: https://www.youtube.com/watch?v=EojQgdZeTyM
 - Album "Seconds of Dream", Justin Patterson, 2021-01-07, 13 tracks: https://open.spotify.com/album/1pGpPWw8Dl0Uq7n77s4koK
 - Album tracklist with durations, iTunes: https://music.apple.com/us/album/seconds-of-dream/1548289299
+
+Credits: @deviceio121 and @worattanasathaporn (issue #53): the text drawn in the sand of `Beach.png`, first reading and pixel-exact confirmation. @Schum-io (issue #53): the star crossings on the clue 3 grid, recorded in `analysis/leads.md` as contributed.
