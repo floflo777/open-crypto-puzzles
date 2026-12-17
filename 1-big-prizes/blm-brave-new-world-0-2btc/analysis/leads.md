@@ -63,3 +63,42 @@ The puzzle author posted once, in 2020, and has not been heard from since; no kn
 message signature exists. The only path I have not exhausted is a further pass over 2025 to
 2026 Reddit and BitcoinTalk activity for any post that quotes or references a hint from the
 author directly, as opposed to a poster's own guess.
+
+## 5. Read the dial by its own instruction: 3 and 13 from the measured pointers (contributed, open)
+
+@Desalzes. This uses the pointer positions measured in `tested.md` (Geometry measurements). TOWER at about 1.48
+and MOON at about 0.54 are not stray fractions: each pointer sits at the midpoint between two numerals, TOWER
+between 1 and 2, MOON between 12 and 1. The dial strip next to the pivot decodes as "СУММА ДВУХ ЧИСЕЛ", sum of
+two numbers (lead 3). Adding the two numerals each labelled pointer sits between gives TOWER 1 + 2 = 3 and
+MOON 12 + 1 = 13. That gives the old Reddit positions (tower at 3, moon at 13) a source in the image itself,
+independent of the two accounts that were traced and retracted. It also answers the objection that a 12-position
+dial has no position 13: 13 is a sum, which fits a 13-word Electrum seed or MOON as a 13th word or passphrase,
+not a dial position.
+
+Further measurements (2026-12-13), with controls:
+
+- The third, shorter hand has no label. Extended along its painted centreline it crosses both Ms of СУММА in
+  all six fitted lines; of 6,000 directions between 10 and 11, 8.98 percent do that by chance. A lettering scan
+  found no faint third label. One reading: the unlabelled hand points to the instruction rather than to a word.
+- The red hand's tail falls between 6 and 7, which also sums to 13. That is not a second confirmation: a
+  straight pointer between 12 and 1 puts its tail there automatically.
+
+What it does not do: it names no rule turning sums into slot numbers, and it does not say which two numbers the
+instruction means. Shapes with tower at 3 and moon at 13 were searched heavily in the contributed campaigns
+(`tested.md`) with no match, so these two positions are not enough on their own.
+
+Confirms: a second, independent mark that makes the sums index word slots, or a found phrase with tower at 3
+under a 13-word or moon-passphrase reading. Kills: a clearer original of the clock showing the pointers were not
+placed at numeral midpoints, or the clock artwork it was copied from turning up with the pointers already there.
+
+## 6. The clock time 2:27 from Brave New World, chapter 10 (contributed, open)
+
+@Desalzes. The collage's yellow wording traces to chapter 10 of Aldous Huxley's *Brave New World*, which opens
+with the clocks showing 2:27. As drawn, the hands show no real time. Turning all three hands together by about
+120 degrees puts them within 1 degree of a real time in that minute. Searched: the 2:27 time in 36 written forms
+on the 12 core words (BIP39 and 12-word Electrum), and with moon as the 13th Electrum word: no match
+(uncertified; see `tested.md`).
+
+Confirms: a mark that says to turn the hands, or a source clock with the same tall 11 and off-centre pivot
+showing the hands' original setting. Kills: the clock's source art turning up with the hands already where they
+are, which would make the 120 degree fit a coincidence.
