@@ -529,3 +529,51 @@ Open follow-up, not yet done: re-read the 11,473 valid-padding plaintexts from l
 the extended readings, and flag any decrypt that is entirely printable over 64+ bytes (a wrong
 password gives that with probability about (95/256)^64, so such a plaintext is near-certain
 evidence of the right password even if no reading matches an address).
+
+## 24. The community chain reproduced, and its unanchored KDF (issue #128, 2026-12-18)
+
+Hypothesis: the chain posted on issue #128 opens all three sealed blobs. Brad posted it on
+2026-12-05 (five SalPhaseIon tokens -- `matrixsumlist`, `enter`,
+`lastwordsbeforearchichoicethispasswordmatrixsumlist` -- open the small blob to 79 bytes; the
+WIF built from the first 32 bytes of that plaintext opens the 322 blob; the XOR of the SHA-256
+digests of seven tokens opens the Cosmic Duality blob); killeryoi reproduced it on 2026-12-09
+and called lock B proven open. If the chain holds, the rockyou negatives of sections 21 and 22
+stay valid but are recontextualised: the chain's passwords are not lines of rockyou, and the
+locks become claimed open.
+
+Method: the reproducer was vendored verbatim from devjotaduo/gsmgio-5btc-puzzle into scratch
+(`solver/oracles.py`, `solver/final_chain.py`, and the `README.md` the oracle transcribes) and
+run; three things were then re-derived independently: an EVP_BytesToKey cross-check of MD5
+against SHA256 on all three blobs; the padding byte and the printable fraction of every
+plaintext the chain yields; and every chain-derived key (`half`, `better_half`, `chain1[:32]`,
+`chain2[:32]`, `chain4[:32]`, the first 32-byte block, `matrix_tail`) against the h160 of both
+prize targets -- `1GSMG1JC9...` and `17ucy1K9...` (3.75055856 BTC, unspent since 2020, pubkey
+never exposed).
+
+Result: all five published checkpoints reproduce byte-for-byte: chain1 79 bytes sha256
+`1449a217...`, chain2 79 bytes `b40fce72...` (the chain's `CHAIN2_B64` is byte-identical to
+this folder's phase 3.2.2 blob, salt `b45a5e3d827593ca`), cosmic 1327 bytes `4f7a1e4e...`,
+chain4 1151 bytes `e4269ed5...`, the 35 blocks 1120 bytes `43d3fe43...`. But all three blobs
+open only under MD5: a single-byte padding `0x01`, plaintext 38 to 42 percent printable. Under
+SHA256 -- the derivation that opens every authenticated phase blob -- all three fail with
+invalid padding. None of the seven chain-derived keys matches either target; the 31-byte
+chain4 header is `+-` followed by high-entropy bytes.
+
+Reading: the chain is internally consistent and reproducible but unanchored -- none of the
+three plaintexts has an author-published hash, so the checkpoints are community-anchored. Two
+readings remain open. If the author's encryption of the sealed blobs carried `-md md5` (the
+openssl 1.0.x default; the authenticated blobs may have been built on a newer box), the three
+`0x01` paddings are intended plaintext lengths, not accidents, and the locks are genuinely open
+with the chain's passwords. If the author's toolchain was SHA256 throughout, the two downstream
+openings are each a 1/256 coincidence on top of a searched first password, about 1.5e-5
+jointly, which favours the accident reading that devjotaduo's ENDGAME.md (2026-09-18, section
+3.2) names a mirage. Either way the chain does not reach the prize: no key it yields matches
+either target, and ENDGAME records that the addresses the chain's BTCSEED produces are of a
+scam, not the prize.
+
+What this closes: the question "is the chain real?" -- real as a reproduction, unanchored as a
+solution. What survives and sharpens: the KDF question becomes a concrete lead (lead 10); the
+section 23 follow-up (re-reading the 11,473 valid-padding plaintexts through the extended
+readings) is untouched; and the two open attacks ENDGAME records -- the GPU 16! bijection
+kernel, built but never run, and the yellowblueprimes residue over `dbbi` -- remain the only
+published attacks not yet tried here.

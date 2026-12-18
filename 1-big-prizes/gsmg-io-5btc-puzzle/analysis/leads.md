@@ -191,3 +191,17 @@ password of both locks under 7 forms and 2 key derivations (`analysis/tested.md`
 section 15). The phase 1 image's text is transcribed and tested too (section 19). What
 survives is a non-literal reading of the two directives.
 Cost: an insight, not a sweep.
+
+## 10. The KDF of the three sealed blobs (chain reproduction, 2026-12-18)
+
+The community chain (issue #128, reproduced in `analysis/tested.md` section 24) opens the
+small blob, the 322 blob and the Cosmic Duality blob under EVP_BytesToKey/MD5 with known
+passwords; SHA256 fails on all three with invalid padding, while every authenticated phase
+blob opens under SHA256. So either the sealed blobs were encrypted with a different digest
+(`-md md5`, or an openssl 1.0.x box) and the chain's passwords are intended -- in which case
+the locks are genuinely open and the rockyou negatives of sections 21 and 22 are recontextualised
+rather than weakened -- or the chain's two downstream openings are 1/256 coincidences and the
+locks remain sealed. What would confirm it: an author statement or tool trace naming the digest
+for the sealed blobs, or a SHA256 opening of any sealed blob under a password family of lead 9.
+What would kill it: exhausting the author's stated tool (lead 4) with both digests on all three
+blobs with no SHA256 opening. Cost: one oracle run per blob per digest; hours at most.
