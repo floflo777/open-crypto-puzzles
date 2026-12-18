@@ -347,3 +347,20 @@ the 2.8e11 free-order substring space. B-CLOUD-A/B close both orientations of th
 question and are consistent with the existing retirement, not a reopening. B-FRAMES is the free-order
 counterpart to Bayols (issue #18) on a narrower pool. None of these touch the 77 dictionary words
 outside the pool of 29.
+
+## GPU four-corner sweep on RunPod RTX 4090 (2026-12-17/18)
+
+`tools/gpu_corners.py --run --corner all --workers 12 --deadline 15` on a RunPod RTX 4090
+(pod 38d5ycsvfpirw7): 2,754 units, 4,532,714,164 rows in 4.6 h (274,194 rows/s), every unit
+carrying its planted witness (2754/2754 OK), **0 hits**. Coverage: ro1 (816 units), post
+(306) and coins (816) on `m/44'/60'/0'/0/0` only; onscreen (816 units) on all five paths
+`0,1,2,1h,2h`. Artifacts: `.local-data/rp/gpu_results.tsv` (2754 rows, all witness OK, cut
+False, hits 0) and `.local-data/rp/gpu_hits.tsv` (empty). Cost ~$4.10 at $0.89/h.
+
+| Sweep | Rows executed | Paths | Result | Witness | Date |
+| --- | --- | --- | --- | --- | --- |
+| GPU four-corner (ro1 / post / coins / onscreen) | 4,532,714,164 | ro1/post/coins: `0`; onscreen: `0,1,2,1h,2h` | 0 match | 2754/2754 OK | 2026-12-18 |
+
+What this rules out: the four GPU corner spaces at the stated paths, including the onscreen
+corner at indices 1, 2, 1h and 2h. What it does not rule out: anything outside these corners,
+and the non-onscreen corners at the alternative paths (they were not swept there).
