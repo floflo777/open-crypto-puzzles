@@ -22,6 +22,7 @@ Usage:
     python3 tools/oracle.py --selftest              # see "Certified against" below
     python3 tools/oracle.py "<candidate answer>"     # try one candidate
     python3 tools/oracle.py --stdin                  # one candidate per line
+    python3 tools/oracle.py --stdin --lock 322       # sweep against the phase 3.2.2 blob
 
 Input:
     A candidate answer string X.
@@ -86,6 +87,15 @@ PHASE2_BLOB_B64 = (
     "Sb8OecflOT2hw37WL49uADgeWgnp2bzkfGIq7EYS7OImjZZwY5h4sfcPfhvQ9kOV"
 )
 PHASE2_MARKER = b"keymakers"
+
+# The phase 3.2.2 blob ("blob 322"): the extra OpenSSL blob appended to the end of
+# the phase 3.2 plaintext, salt b45a5e3d827593ca, 96 bytes. Not published on any
+# puzzle page; recovered from the community walkthroughs (HosterjackAGV
+# gsmg-5btc-puzzle docs/ATTEMPTS.md; puzzlehunt/gsmgio-5btc-puzzle issue #128).
+PHASE322_BLOB_B64 = (
+    "U2FsdGVkX1+0Wl49gnWTyiimluu7V3+vl7st0gUt9sWDzNLxDmlPMsDSiuW2a46zgKlIi8aa"
+    "qY5gpJPPEzW1n9n3/26qs4zstWtPKF8Zs/BTNN4IiEh4qu18mdC0NAv4"
+)
 
 
 def sha256(b: bytes) -> bytes:
@@ -191,11 +201,12 @@ def wif_uncompressed(priv_bytes: bytes) -> str:
     return base58.b58encode_check(b"\x80" + priv_bytes).decode()
 
 
-def attempt(candidate: str) -> tuple[bool, dict]:
-    password = hashlib.sha256(candidate.encode("utf-8")).hexdigest()
-    # The puzzle uses both digests on different blobs, and this blob's password is
+def attempt(candidate: str, lock: str = "small") -> tuple[bool, dict]:
+    password = hashlib.sha256(candidate.encode("utf-8", "surrogateescape")).hexdigest()
+    blob = PHASE322_BLOB_B64 if lock == "322" else BLOB_B64
+    # The puzzle uses both digests on different blobs, and these blobs' passwords are
     # unknown, so neither can be ruled out. Try both.
-    plains = [(d, decrypt_blob(BLOB_B64, password, d)) for d in ("sha256", "md5")]
+    plains = [(d, decrypt_blob(blob, password, d)) for d in ("sha256", "md5")]
     plains = [(d, p) for d, p in plains if p is not None]
     if not plains:
         return False, {"reason": "PKCS7 padding did not validate under either digest"}
@@ -273,6 +284,13 @@ def selftest() -> bool:
     print(f"published blob shape (96 bytes, salt 3ab585348552415d): {'OK' if part3 else 'FAIL'}")
     ok = ok and part3
 
+    # Part 3b: the phase 3.2.2 blob has the same documented shape and salt.
+    raw322 = base64.b64decode(PHASE322_BLOB_B64)
+    part3b = (raw322[:8] == b"Salted__" and len(raw322) == 96
+              and raw322[8:16].hex() == "b45a5e3d827593ca")
+    print(f"phase 3.2.2 blob shape (96 bytes, salt b45a5e3d827593ca): {'OK' if part3b else 'FAIL'}")
+    ok = ok and part3b
+
     if ok:
         print("SELFTEST OK")
         print(
@@ -284,8 +302,8 @@ def selftest() -> bool:
     return ok
 
 
-def _print_result(candidate: str) -> bool:
-    matched, info = attempt(candidate)
+def _print_result(candidate: str, lock: str = "small") -> bool:
+    matched, info = attempt(candidate, lock)
     if matched:
         print(f"MATCH {info['address']} reading={info['reading']} priv_hex={info['priv_hex']} wif={info['wif']}")
     else:
@@ -297,6 +315,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", nargs="?", help="candidate answer string X")
     parser.add_argument("--stdin", action="store_true", help="read candidates, one per line")
+    parser.add_argument("--lock", choices=("small", "322"), default="small",
+                        help="which sealed blob to decrypt against: the SalPhaseIon "
+                        "small blob (default) or the phase 3.2.2 blob (322)")
     parser.add_argument("--selftest", action="store_true", help="run the certification checks")
     args = parser.parse_args()
 
@@ -309,14 +330,14 @@ def main() -> int:
             line = line.rstrip("\n")
             if not line:
                 continue
-            any_hit = _print_result(line) or any_hit
+            any_hit = _print_result(line, args.lock) or any_hit
         return 0 if any_hit else 1
 
     if not args.candidate:
         parser.print_help()
         return 0
 
-    return 0 if _print_result(args.candidate) else 1
+    return 0 if _print_result(args.candidate, args.lock) else 1
 
 
 if __name__ == "__main__":

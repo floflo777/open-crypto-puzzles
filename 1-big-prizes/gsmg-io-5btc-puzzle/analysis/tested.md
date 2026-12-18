@@ -428,14 +428,76 @@ short run of words from its texts or films, a `gsmg.io/` path made of those, a r
 of the image's colours or numbers, or any page's text hashed, under any of the six
 constructions.
 
+## 20. The third door under the full rockyou list (2026-12-18)
+
+Hypothesis: the third door's preimage is one of the 14,344,391 leaked-password-list
+lines under one of the creator's six constructions (section 19's set: raw padded left
+or right, bits reversed, byte-reversed, SHA-256, SHA-256 of the reversed bits), which
+the private research had started but never counted.
+
+Method: `tools/door_sweep.py` (added 2026-12-18): streams the list (SecLists'
+`rockyou.txt`, downloaded to `.local-data`, not stored in the repo), builds every
+construction per line (the four padded constructions for lines of at most 32 bytes,
+the two SHA-256 ones for all lines), derives compressed and uncompressed P2PKH
+addresses with coincurve and compares both forms of all nine planted addresses and
+the prize address. 12 spawn workers, ~56,500 lines/s aggregate (about 320,000 keys/s);
+14,344,391 lines in 266 s. Witnesses first, through the same code: `causality` under
+SHA-256, `gsmg.io/theseedisplanted` under raw and under bits reversed all re-appear at
+their verified 2026-09-03 addresses.
+
+Result: 14,344,391 candidates, about 80,000,000 keys, 0 match.
+
+What this closes: the third door is not a line of rockyou under any of the six
+constructions. The uncounted rockyou pass of the Cumulative note is now counted for
+the third door; the locks half has its own rows in sections 21 and 22.
+
+## 21. The SalPhaseIon small blob under the full rockyou list (2026-12-18)
+
+Hypothesis: the first lock's password -- the SalPhaseIon small blob, the blob printed
+on the puzzle's last published page, salt `3ab585348552415d` -- is one line of the
+leaked-password list.
+
+Method: `tools/oracle.py --stdin` over 12 shards of SecLists' `rockyou.txt`
+(14,344,390 lines): password = sha256(candidate) hex, both EVP digests, every reading
+of the plaintext against the prize address. The oracle was certified first
+(`--selftest`: the on-chain pubkey half, the phase-2 blob under `causality`, the
+wrong-password and MD5 negatives, the blob shape). A padding counter re-run over the
+same 12 shards found 112,420 lines with valid PKCS7 padding under either digest,
+0.7837% -- the 2 x 1/256 noise floor of wrong passwords.
+
+Result: 14,344,390 candidates, 0 match.
+
+What this closes: the first lock is not a line of rockyou. Together with section 22,
+both 80-byte locks have now been swept under the full list.
+
+## 22. The phase 3.2.2 blob under the full rockyou list (2026-12-18)
+
+The second lock's bytes were not in this folder: the phase 3.2.2 blob is appended to
+the end of the phase 3.2 plaintext and appears on no published page. Recovered here
+from HosterjackAGV/gsmg-5btc-puzzle `docs/ATTEMPTS.md`, which quotes it out of the
+decrypted phase-3.2 plaintext, and cross-checked against puzzlehunt/gsmgio-5btc-puzzle
+issue #128, which names the same blob ("Blob 322", salt `b45a5e3d827593ca`, still
+sealed). 96 bytes, `Salted__` header, salt `b45a5e3d827593ca`, 80 bytes of
+ciphertext; added to `tools/oracle.py` as `PHASE322_BLOB_B64` with a `--lock 322`
+switch and a selftest part certifying its shape.
+
+Method and result: the same certified sweep, the same 12 shards, 14,344,390 lines,
+0 match; the padding counter found 112,559 valid-padding lines (0.7847%), the same
+noise floor as section 21.
+
+What this closes: the second lock is not a line of rockyou either. Neither 80-byte
+lock opens under the full list; what remains is the password families of lead 1 and
+the combine rules of issue #128.
+
 ## Cumulative
 
 Across the 7 completed hypothesis families above (rows 1 to 7), 335,724,615
 candidate submissions were made against the real address-comparison logic used in
 the private research, all negative. Sections 15 to 19 add 62,647,937 candidates on
 2026-09-01 and 2026-09-02 against both locks and the planted addresses, all negative
-with witnesses; a `rockyou.txt` pass on both locks and the third door was still
-running when that session closed and is not counted. Row 8's 116,043 submissions are reported
+with witnesses; the `rockyou.txt` pass closed on 2026-12-18 (sections 20 to 22):
+14,344,391 lines on the third door and 14,344,390 on each of the two 80-byte locks,
+0 match, with padding counts at the 1/256 noise floor. Row 8's 116,043 submissions are reported
 separately because that replay is explicitly partial. Section 9's 1,358,577 submissions
 are reported separately again, because they sweep a different half of the final gate (the
 small blob) and because they postdate the key-derivation correction in section 10. Rows 1 to 5 test the
@@ -447,7 +509,7 @@ update that publicly reproducible half of the final gate had not been isolated a
 on its own. Section 9 is the first sweep of it, and section 10 records why every result
 obtained through the shipped oracle before that point has to be discarded.
 
-## 11. Oracle fix: hex-encoded and WIF keys now read (issue #46, my314team / 314.run, 2026-10-18)
+## 23. Oracle fix: hex-encoded and WIF keys now read (issue #46, my314team / 314.run, 2026-10-18)
 
 my314team reported, with a reproducible synthetic witness, that `tools/oracle.py`'s
 `readings()` scored a correct password as NO MATCH when the decrypted plaintext is a
