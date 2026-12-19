@@ -121,3 +121,4 @@ BIP39/BIP84 test vector: "abandon" repeated 11 times plus "about" derives to
 
 - Bitcoin Challenge 14 video: https://www.youtube.com/watch?v=jMRoWtsfCuY (2024-10-03)
 - Channel Exitonly: https://www.youtube.com/channel/UCRLx2BwF7wNHGoduOZE4QVw
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/exitonly-challenge-14

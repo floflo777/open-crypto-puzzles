@@ -180,3 +180,4 @@ Full notes: [analysis/leads.md](analysis/leads.md).
 - [`bitaps-com/jsbtc`](https://github.com/bitaps-com/jsbtc), repository (code of record)
 - [jsbtc issue #65](https://github.com/bitaps-com/jsbtc/issues/65), coefficient-bias defect, 2026-07-16
 - [mempool.space](https://mempool.space/address/bc1qyjwa0tf0en4x09magpuwmt2smpsrlaxwn85lh6), escrow address, checked 2026-08-28
+- [writteninbitcoin.com](https://writteninbitcoin.com/en/puzzles/bitaps-shamir-challenge), escrow state read from a Bitcoin Core node, checked daily
