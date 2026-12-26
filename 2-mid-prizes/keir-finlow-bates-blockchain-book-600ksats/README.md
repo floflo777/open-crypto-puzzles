@@ -411,3 +411,4 @@ calibration data, not a shortcut to the answer text.
 - EN_hard_2 payout, mempool.space: https://mempool.space/tx/c46c70fb04a2faeebde24057b22a547da7b309fd33b74b3d77181943a02b45d0
 - IT_medium payout, mempool.space: https://mempool.space/tx/914a825138f943fc357b5a026b607b3c62bf67d5997043761711aaeabf5cab49
 - IT_hard payout, mempool.space: https://mempool.space/tx/ad999c5837e67b4d566516a70344b352c4c688e1a0781eed739be3aad3afb20c
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/book-treasure-hunt

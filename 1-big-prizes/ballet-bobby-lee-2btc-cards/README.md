@@ -175,3 +175,4 @@ Full ledger in [analysis/tested.md](analysis/tested.md). Summary:
 
 - Bobby Lee, challenge announcement, X, 2020-07-24: https://x.com/bobbyclee/status/1289004702122643456
 - oritwoen/boha, community data mirror of the card photographs, addresses, encrypted WIFs and passphrases: https://github.com/oritwoen/boha
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/ballet-bounty

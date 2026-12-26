@@ -175,3 +175,4 @@ Full notes: [analysis/leads.md](analysis/leads.md).
 - Corey Phillips, GitHub: https://github.com/coreyphillips
 - Escrow address, mempool.space: https://mempool.space/address/bc1qcyrndzgy036f6ax370g8zyvlw86ulawgt0246r
 - Sister address (oracle calibration only), mempool.space: https://mempool.space/address/bc1q57euh23y3qs2f9d5mtwpax5lqecfvrdkqce82a
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/kitten-passphrase-puzzle
