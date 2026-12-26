@@ -107,6 +107,23 @@ one-open shapes. Compressed and uncompressed keys.
 
 The families overlap, so the total overstates distinct coverage.
 
+## Contributed GPU runs after the snapshot (@Desalzes, 2026-10-02 to 2026-12-16)
+
+Reported by @Desalzes as a run list,
+[runs-since-snapshot.jsonl](https://github.com/Desalzes/bnw-0.2btc-analysis/blob/main/puzzles/btc-02-picture/ledger/runs-since-snapshot.jsonl),
+with totals by month and theme in its
+[TESTED.md](https://github.com/Desalzes/bnw-0.2btc-analysis/blob/main/TESTED.md#after-the-snapshot-2026-10-02-to-2026-12-16).
+Each record carries its own planted-seed check, but the configs and engine versions these runs used are not
+published, so they cannot be re-run from the public record. Recorded here as uncertified. Not re-run here.
+
+| Hypothesis | Space | Method | Result | Witness | Date |
+|---|---|---|---|---|---|
+| Six themes: long-running pinned-shape queues (one and two open slots, paths, passphrase tiers); clock, dial and keypad readings; word order, dropped or swapped pins and open slots; passphrases and word lists from the image; other formats and lengths (raw, old Electrum, other wordlists, 15 words); readings proposed by others | 23,459,718,386,325 candidates in 3,999 runs (371,105,883,676 checksum- or version-valid); 3,991 distinct configs | same GPU engine family as above, later versions; one old-Electrum kernel (13 runs) | 0 match | uncertified: in-ledger planted-seed checks (11,067,057 planted, none lost), configs not published | 2026-10-02 to 2026-12-16 |
+| Of those: the clock time 2:27 (lead 6), 36 written forms on the 12 core words, and with moon as the 13th Electrum word | 968,264,640 candidates in 3 runs | BIP39, Electrum standard 12 and 13 words | 0 match | uncertified, as above | 2026-12-13 to 2026-12-14 |
+
+Families overlap, so the total overstates distinct coverage. With the snapshot campaign above: 4,717 runs,
+24,938,986,880,444 candidates.
+
 ## Steganography and cipher channels (all ruled out as separate carriers, not as word sources)
 
 | Hypothesis | Space | Method | Result | Witness | Date |
