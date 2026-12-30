@@ -81,6 +81,18 @@
       "title": "settle BIP39 versus old-Electrum from a source",
       "cost": "needs-new-information",
       "status": "open"
+    },
+    {
+      "rank": 5,
+      "title": "read the dial by its own instruction: 3 and 13 from the measured pointers",
+      "cost": "needs-new-information",
+      "status": "open"
+    },
+    {
+      "rank": 6,
+      "title": "the clock time 2:27 from Brave New World, chapter 10",
+      "cost": "needs-new-information",
+      "status": "open"
     }
   ],
   "solutions": [],
@@ -113,5 +125,5 @@
     }
   ],
   "third_party_material": "the collage image in clues/ is the author's own published puzzle material, posted once on Reddit; no other author material exists; community forum discussion is cited by URL and date only, never reproduced",
-  "last_updated": "2026-11-04"
+  "last_updated": "2026-12-17"
 }

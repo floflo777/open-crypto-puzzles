@@ -128,6 +128,7 @@ Full ledger in [analysis/tested.md](analysis/tested.md). Summary:
 | Steganography and file-structure channels | full file | binwalk, EXIF, LSB, zsteg | clean, no hidden channel | yes | 2026-06-13 |
 | Cipher inventory (runes, Latin mottos, Bill Cipher fragment) | 14 elements | direct decode | no additional seed words found | yes | 2026-08-02 |
 | Contributed GPU campaign (@Desalzes): pinned-slot shapes with one or two words open over the full list | 1,479,268,494,119 candidates in 718 runs | BIP39, Electrum standard 12 and 13 words, raw text; 9 paths plus wider ranges; comp/uncomp | 0 match | yes: planted seeds re-found in every block | 2026-09-29 to 2026-10-02 |
+| Contributed GPU runs after that campaign (@Desalzes): clock and dial readings, word order and open slots, passphrases, other formats | 23,459,718,386,325 candidates in 3,999 runs | later versions of the same engine | 0 match | uncertified: configs not published | 2026-10-02 to 2026-12-16 |
 
 Cumulative: about 30 million derivations across the anchor-based and anchor-free families
 through 2026-06-13, plus 449 million checksum-valid BIP39 derivations from 7.2 billion
@@ -155,6 +156,13 @@ has not been run (see "Open leads, ranked"). A contributed GPU campaign adds
 4. **Settle BIP39 versus old-Electrum from a source, not from more derivation** (needs new
    information). This single fact would cut the remaining search space roughly in half; no
    message signature or other author confirmation is known to exist.
+5. **Read the dial by its own instruction: 3 and 13** (contributed, open). The measured
+   pointers sit at the midpoints 1|2 and 12|1; with "sum of two numbers" they give 3 and 13 from
+   the image itself. Confirmed by a mark that makes the sums index slots; killed if the clock's
+   source art already had the pointers there.
+6. **The clock time 2:27 from Brave New World, chapter 10** (contributed, open). Turning the
+   hands about 120 degrees fits 2:27; the searched forms gave no match. Confirmed by a mark that
+   says to turn the hands; killed by a source clock showing the hands as drawn.
 
 Full notes: [analysis/leads.md](analysis/leads.md).
 
@@ -181,4 +189,4 @@ Full notes: [analysis/leads.md](analysis/leads.md).
 - BitcoinTalk topic 5404767 (community discussion, not author material), checked 2026-08-16: https://bitcointalk.org/index.php?topic=5404767.0
 - Escrow address, mempool.space: https://mempool.space/address/1KfZGvwZxsvSmemoCmEV75uqcNzYBHjkHZ
 
-Credits: @NoobSilence (issue #12): four positional sweeps on the 13-word and 19-word pools, recorded in `analysis/tested.md` as contributed. @Desalzes: a 718-run GPU campaign, the decode of all three rune inscriptions and the Bill Cipher reading, recorded in `analysis/tested.md` and `analysis/leads.md` as contributed.
+Credits: @NoobSilence (issue #12): four positional sweeps on the 13-word and 19-word pools, recorded in `analysis/tested.md` as contributed. @Desalzes: a 718-run GPU campaign, the decode of all three rune inscriptions and the Bill Cipher reading; 3,999 later GPU runs (uncertified) and the dial and 2:27 leads, recorded in `analysis/tested.md` and `analysis/leads.md` as contributed.
