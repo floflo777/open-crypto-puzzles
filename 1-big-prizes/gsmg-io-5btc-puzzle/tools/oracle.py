@@ -44,6 +44,21 @@ import base58
 from Crypto.Cipher import AES
 from ecdsa import SECP256k1, SigningKey
 
+
+
+def _ripemd160(data):
+    # OpenSSL 3.0 moved RIPEMD-160 to the legacy provider, which is not
+    # loaded by default, so hashlib.new('ripemd160', ...) raises on
+    # current distros. Fall back to a verified pure-Python implementation.
+    try:
+        return hashlib.new('ripemd160', data).digest()
+    except ValueError:
+        import os
+        sys.path.insert(0, os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "engines", "lib")))
+        from ripemd_compat import ripemd160
+        return ripemd160(data)
+
 # The blob printed on the puzzle's last published page (128 base64 characters,
 # decodes to 96 bytes: "Salted__" + 8-byte salt + 80 bytes of ciphertext).
 BLOB_B64 = (
@@ -182,7 +197,7 @@ def priv_to_address(priv_bytes: bytes) -> tuple[str, str]:
     sk = SigningKey.from_string(priv_bytes, curve=SECP256k1)
     vk = sk.get_verifying_key()
     pub = b"\x04" + vk.to_string()
-    h160 = hashlib.new("ripemd160", sha256(pub)).digest()
+    h160 = _ripemd160(sha256(pub))
     address = base58.b58encode_check(b"\x00" + h160).decode()
     return address, pub.hex()
 
@@ -225,7 +240,7 @@ def selftest() -> bool:
     # real, independently checkable fact: the escrow's own on-chain public key
     # (recovered from its 2024 spending transaction) must hash to its address.
     pub = bytes.fromhex(KNOWN_PUBKEY_HEX)
-    h160 = hashlib.new("ripemd160", sha256(pub)).digest()
+    h160 = _ripemd160(sha256(pub))
     address_from_known_pubkey = base58.b58encode_check(b"\x00" + h160).decode()
     part1 = address_from_known_pubkey == TARGET_ADDRESS
     print(f"HASH160(known on-chain pubkey) -> {TARGET_ADDRESS}: {'OK' if part1 else 'FAIL'}")

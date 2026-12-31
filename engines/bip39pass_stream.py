@@ -25,6 +25,21 @@ Oracle (no args needed for default Corey kitten test): --selftest
 import ctypes, os, sys, time, argparse, hashlib, hmac, struct
 from coincurve import PublicKey
 
+
+
+def _ripemd160(data):
+    # OpenSSL 3.0 moved RIPEMD-160 to the legacy provider, which is not
+    # loaded by default, so hashlib.new('ripemd160', ...) raises on
+    # current distros. Fall back to a verified pure-Python implementation.
+    try:
+        return hashlib.new('ripemd160', data).digest()
+    except ValueError:
+        import os
+        sys.path.insert(0, os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "lib")))
+        from ripemd_compat import ripemd160
+        return ripemd160(data)
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 SO = os.path.join(HERE, "libbip39pass.so")
 PP_STRIDE = 64
@@ -66,7 +81,7 @@ def cpu_h160(mnemonic, passphrase, path):
         k = (int.from_bytes(I[:32], "big") + k) % CURVE_N
         c = I[32:]
     pub = PublicKey.from_secret(k.to_bytes(32, "big")).format(True)
-    return hashlib.new("ripemd160", hashlib.sha256(pub).digest()).digest()
+    return _ripemd160(hashlib.sha256(pub).digest())
 
 # ---------------- GPU lib ----------------
 def load():

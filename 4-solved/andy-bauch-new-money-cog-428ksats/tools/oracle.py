@@ -37,6 +37,21 @@ import sys
 import base58
 import ecdsa
 
+
+
+def _ripemd160(data):
+    # OpenSSL 3.0 moved RIPEMD-160 to the legacy provider, which is not
+    # loaded by default, so hashlib.new('ripemd160', ...) raises on
+    # current distros. Fall back to a verified pure-Python implementation.
+    try:
+        return hashlib.new('ripemd160', data).digest()
+    except ValueError:
+        import os
+        sys.path.insert(0, os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "engines", "lib")))
+        from ripemd_compat import ripemd160
+        return ripemd160(data)
+
 TARGET_ADDRESS = "1HLodS8H2GoWbnBXWcz7EkY773dKdD4JEv"
 
 # Public test vector, unrelated to COG: the private key behind Andy Bauch's already-solved
@@ -52,7 +67,7 @@ SELFTEST_WIF_COMPRESSED = "L5NNzkC8eziMfMnBKzBdZNsCzC1XobY6adMUxyz34NDhLNHr96MK"
 
 
 def _h160(pub: bytes) -> bytes:
-    return hashlib.new("ripemd160", hashlib.sha256(pub).digest()).digest()
+    return _ripemd160(hashlib.sha256(pub).digest())
 
 
 def _p2pkh(pub: bytes) -> str:
