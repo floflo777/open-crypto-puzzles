@@ -139,3 +139,4 @@ with `tools/oracle.py`.
 
 - Zden, original announcement, X, 2024-04-20: https://twitter.com/Zd3N/status/1781475361160663236
 - Zden's puzzle site: https://crypto.haluska.sk/
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/zden

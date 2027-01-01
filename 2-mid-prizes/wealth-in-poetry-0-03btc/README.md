@@ -114,3 +114,4 @@ this repository's own convention these counts describe search coverage, not prov
 
 - Trithemius, "Securing Bitcoin Seed Phrases in Stories," Medium/Coinmonks, 2019-02-11: https://medium.com/coinmonks/securing-bitcoin-seed-phrases-in-stories-d8eb43a02254
 - Community tracker confirming the puzzle is still unsolved: https://privatekeys.pw/puzzles/0.03-btc-coinmonks-puzzle
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/wealth-in-poetry

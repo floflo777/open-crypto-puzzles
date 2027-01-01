@@ -115,3 +115,4 @@ This puzzle was solved by another reader, not by me. I did not find the answer a
 - Wallet type and second funding: https://x.com/VeteranHODL/status/2083486983142142452
 - Correction of the "solved" rumor: https://x.com/VeteranHODL/status/2084315859770872026
 - Final clue: https://x.com/VeteranHODL/status/2087893684633141356
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/veteranhodl-hunting-time

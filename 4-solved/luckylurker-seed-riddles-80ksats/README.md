@@ -114,3 +114,4 @@ Solved by another reader, not by me. I did not find the answer and it was not pu
 - Gamdom review (hint 5 target): https://luckylurker.com/casino/gamdom/
 - N1 Casino review (hint 8 target): https://luckylurker.com/casino/n1/
 - Fastest crypto casino withdrawals article (hint 9 target): https://luckylurker.com/fastest-crypto-casino-withdrawals-2026/
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/luckylurker-seed-riddles

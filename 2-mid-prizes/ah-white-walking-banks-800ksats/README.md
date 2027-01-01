@@ -133,3 +133,4 @@ Full ledger in [analysis/tested.md](analysis/tested.md). Summary:
 - "Walking Banks" official site, "Find the Treasure" section: https://walkingbanks.com
 - Escrow address 1: https://mempool.space/address/bc1qxy4tf0s4n7x9w24rawf9qsxh2hyljrmvyrhwzt
 - Escrow address 2: https://mempool.space/address/bc1q4qc24xk5cehc4t7vr264zldsms2kmxf86jqjau
+- Escrow state read from a Bitcoin Core node, checked daily, writteninbitcoin.com: https://writteninbitcoin.com/en/puzzles/walking-banks
