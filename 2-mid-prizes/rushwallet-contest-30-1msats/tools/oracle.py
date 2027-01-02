@@ -33,6 +33,21 @@ import sys
 import base58
 import ecdsa
 
+
+
+def _ripemd160(data):
+    # OpenSSL 3.0 moved RIPEMD-160 to the legacy provider, which is not
+    # loaded by default, so hashlib.new('ripemd160', ...) raises on
+    # current distros. Fall back to a verified pure-Python implementation.
+    try:
+        return hashlib.new('ripemd160', data).digest()
+    except ValueError:
+        import os
+        sys.path.insert(0, os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "engines", "lib")))
+        from ripemd_compat import ripemd160
+        return ripemd160(data)
+
 TARGET_ADDRESS = "13Q8hJqagtd77ojTJcEZPjTz2sBFSsYxyj"
 
 # Public, on-chain-verifiable vectors: passphrases claimed by OTHER solvers on 3 sibling
@@ -53,7 +68,7 @@ def derive_address(passphrase: str) -> str | None:
         return None
     vk = ecdsa.SigningKey.from_string(priv, curve=ecdsa.SECP256k1).get_verifying_key()
     pub_uncompressed = b"\x04" + vk.to_string()
-    h160 = hashlib.new("ripemd160", hashlib.sha256(pub_uncompressed).digest()).digest()
+    h160 = _ripemd160(hashlib.sha256(pub_uncompressed).digest())
     return base58.b58encode_check(b"\x00" + h160).decode()
 
 

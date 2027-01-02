@@ -49,6 +49,21 @@ from bip_utils import (
     Secp256k1PrivateKey,
 )
 
+
+
+def _ripemd160(data):
+    # OpenSSL 3.0 moved RIPEMD-160 to the legacy provider, which is not
+    # loaded by default, so hashlib.new('ripemd160', ...) raises on
+    # current distros. Fall back to a verified pure-Python implementation.
+    try:
+        return hashlib.new('ripemd160', data).digest()
+    except ValueError:
+        import os
+        sys.path.insert(0, os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "engines", "lib")))
+        from ripemd_compat import ripemd160
+        return ripemd160(data)
+
 TARGET_ADDRESS = "1KfZGvwZxsvSmemoCmEV75uqcNzYBHjkHZ"
 
 # secp256k1 group order, needed for the manual BIP32 child key derivation below.
@@ -66,7 +81,7 @@ _BIP39_PATHS = {
 
 
 def _hash160(data: bytes) -> bytes:
-    return hashlib.new("ripemd160", hashlib.sha256(data).digest()).digest()
+    return _ripemd160(hashlib.sha256(data).digest())
 
 
 def _p2pkh(pubkey: bytes) -> str:

@@ -66,6 +66,21 @@ from bip_utils import (  # noqa: E402
     Bip39SeedGenerator,
 )
 
+
+
+def _ripemd160(data):
+    # OpenSSL 3.0 moved RIPEMD-160 to the legacy provider, which is not
+    # loaded by default, so hashlib.new('ripemd160', ...) raises on
+    # current distros. Fall back to a verified pure-Python implementation.
+    try:
+        return hashlib.new('ripemd160', data).digest()
+    except ValueError:
+        import os
+        sys.path.insert(0, os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "engines", "lib")))
+        from ripemd_compat import ripemd160
+        return ripemd160(data)
+
 # The raw genesis block, 285 bytes, as served by any node or explorer (data/genesis-block.hex).
 GENESIS_HEX = (
     "0100000000000000000000000000000000000000000000000000000000000000000000003ba3edfd7a7b12b27ac72c3e"
@@ -219,7 +234,7 @@ def _work_BC(item):
 
 
 def _hash160(b: bytes) -> bytes:
-    return hashlib.new("ripemd160", hashlib.sha256(b).digest()).digest()
+    return _ripemd160(hashlib.sha256(b).digest())
 
 
 HASHES = {

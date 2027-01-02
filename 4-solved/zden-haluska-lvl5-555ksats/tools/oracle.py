@@ -41,6 +41,21 @@ import sys
 import base58
 import ecdsa
 
+
+
+def _ripemd160(data):
+    # OpenSSL 3.0 moved RIPEMD-160 to the legacy provider, which is not
+    # loaded by default, so hashlib.new('ripemd160', ...) raises on
+    # current distros. Fall back to a verified pure-Python implementation.
+    try:
+        return hashlib.new('ripemd160', data).digest()
+    except ValueError:
+        import os
+        sys.path.insert(0, os.path.normpath(os.path.join(
+            os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "engines", "lib")))
+        from ripemd_compat import ripemd160
+        return ripemd160(data)
+
 TARGET_ADDRESS = "1cryptoGeCRiTzVgxBQcKFFjSVydN1GW7"
 
 # Public, puzzle-independent test vector: the private key 1 (the generator point
@@ -53,7 +68,7 @@ SELFTEST_COMPRESSED_ADDRESS = "1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH"
 
 
 def _p2pkh(pub: bytes) -> str:
-    h160 = hashlib.new("ripemd160", hashlib.sha256(pub).digest()).digest()
+    h160 = _ripemd160(hashlib.sha256(pub).digest())
     return base58.b58encode_check(b"\x00" + h160).decode()
 
 
